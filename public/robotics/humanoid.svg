@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Humanoid household robot">
+  <defs>
+    <linearGradient id="hbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3f0ff"/>
+      <stop offset="1" stop-color="#e6f3ff"/>
+    </linearGradient>
+    <linearGradient id="hbody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dfe6f2"/>
+    </linearGradient>
+    <linearGradient id="hvisor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2440"/>
+      <stop offset="1" stop-color="#0c1124"/>
+    </linearGradient>
+    <radialGradient id="hglow" cx="0.5" cy="0.42" r="0.6">
+      <stop offset="0" stop-color="#7c3aed" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="420" fill="url(#hbg)"/>
+  <ellipse cx="320" cy="232" rx="190" ry="180" fill="url(#hglow)"/>
+  <!-- floor shadow -->
+  <ellipse cx="320" cy="388" rx="120" ry="20" fill="#0f1e33" opacity="0.10"/>
+
+  <g stroke="#9aa8c2" stroke-width="2">
+    <!-- neck -->
+    <rect x="305" y="118" width="30" height="22" rx="8" fill="#cbd5e6"/>
+    <!-- torso -->
+    <path d="M250 150 q70 -28 140 0 l14 110 q-84 26 -168 0 z" fill="url(#hbody)"/>
+    <!-- chest seam + core light -->
+    <line x1="320" y1="150" x2="320" y2="262" stroke="#b6c2d8" stroke-width="2"/>
+    <circle cx="320" cy="196" r="13" fill="#0c1124"/>
+    <circle cx="320" cy="196" r="6" fill="#06b6d4"/>
+    <!-- pelvis -->
+    <path d="M252 256 q68 22 136 0 l-6 40 q-62 18 -124 0 z" fill="#cbd5e6"/>
+
+    <!-- left arm -->
+    <rect x="214" y="156" width="34" height="86" rx="16" fill="url(#hbody)"/>
+    <rect x="216" y="236" width="30" height="78" rx="14" fill="#cbd5e6"/>
+    <rect x="214" y="308" width="34" height="30" rx="12" fill="#eef2f9"/>
+    <!-- right arm -->
+    <rect x="392" y="156" width="34" height="86" rx="16" fill="url(#hbody)"/>
+    <rect x="394" y="236" width="30" height="78" rx="14" fill="#cbd5e6"/>
+    <rect x="392" y="308" width="34" height="30" rx="12" fill="#eef2f9"/>
+
+    <!-- legs -->
+    <rect x="276" y="296" width="38" height="74" rx="16" fill="url(#hbody)"/>
+    <rect x="278" y="360" width="34" height="22" rx="9" fill="#cbd5e6"/>
+    <rect x="280" y="378" width="46" height="16" rx="7" fill="#1b2440"/>
+    <rect x="326" y="296" width="38" height="74" rx="16" fill="url(#hbody)"/>
+    <rect x="328" y="360" width="34" height="22" rx="9" fill="#cbd5e6"/>
+    <rect x="314" y="378" width="46" height="16" rx="7" fill="#1b2440"/>
+
+    <!-- head -->
+    <rect x="288" y="64" width="64" height="62" rx="22" fill="url(#hbody)"/>
+    <rect x="298" y="78" width="44" height="36" rx="14" fill="url(#hvisor)" stroke="none"/>
+    <circle cx="312" cy="96" r="4" fill="#06b6d4"/>
+    <circle cx="328" cy="96" r="4" fill="#06b6d4"/>
+  </g>
+</svg>

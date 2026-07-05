@@ -1,0 +1,143 @@
+/* ============================================================
+   Future-Proof Home Wiring & Cabling — scoped doc styles
+   Self-contained under .doc-wiring so it can't leak into the
+   shared hub chrome. Mirrors the site's blue design tokens.
+   ============================================================ */
+.doc-wiring {
+  --bg: #f4f8ff;
+  --surface: #ffffff;
+  --surface2: #f1f6fd;
+  --border: #dce6f2;
+  --ink: #0f1e33;
+  --muted: #5a6b82;
+  --dimmed: #94a3b8;
+  --accent: #2563eb;
+  --accent2: #0e7490;
+  --ok: #059669;
+  --warn: #b45309;
+  --danger: #dc2626;
+  --gold: #b8860b;
+  --mono: ui-monospace, "SF Mono", Consolas, monospace;
+  color: #334155;
+  background:
+    radial-gradient(1100px 700px at 82% -8%, #dceaff 0, transparent 60%),
+    radial-gradient(900px 640px at -8% 8%, #e7eeff 0, transparent 55%),
+    var(--bg);
+  font: 16px/1.65 "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.doc-wiring * { box-sizing: border-box; }
+.doc-wiring .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+.doc-wiring h1, .doc-wiring h2, .doc-wiring h3, .doc-wiring h4 {
+  color: var(--ink); line-height: 1.15; margin: 0; font-weight: 800; letter-spacing: -0.02em;
+}
+.doc-wiring a { color: var(--accent2); }
+.doc-wiring code, .doc-wiring .mono { font-family: var(--mono); font-size: 0.92em; }
+
+/* ---------- hero ---------- */
+.doc-wiring .w-hero { position: relative; overflow: hidden; padding: 66px 0 34px; border-bottom: 1px solid var(--border); }
+.doc-wiring .w-hero .grid-bg {
+  position: absolute; inset: 0; opacity: 0.5;
+  background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(820px 440px at 60% 8%, #000 0, transparent 75%);
+  mask-image: radial-gradient(820px 440px at 60% 8%, #000 0, transparent 75%);
+}
+.doc-wiring .tag {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: #155e75; background: rgba(14, 116, 144, 0.08);
+  border: 1px solid rgba(14, 116, 144, 0.22); padding: 6px 13px; border-radius: 100px;
+}
+.doc-wiring .w-hero h1 { position: relative; font-size: clamp(32px, 5.6vw, 56px); margin: 0.32em 0 0.18em; }
+.doc-wiring .w-hero h1 .hl { color: var(--accent2); }
+.doc-wiring .w-hero .sub { position: relative; font-size: clamp(16px, 2.1vw, 20px); color: #475569; max-width: 720px; margin: 0; }
+.doc-wiring .w-hero .meta { position: relative; display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; font-size: 13.5px; color: var(--muted); }
+.doc-wiring .w-hero .meta b { color: var(--ink); font-weight: 700; }
+
+/* ---------- section scaffolding ---------- */
+.doc-wiring section { padding: 40px 0; border-bottom: 1px solid var(--border); }
+.doc-wiring .sec-tag {
+  display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+  color: #155e75; background: rgba(14, 116, 144, 0.08); border: 1px solid rgba(14, 116, 144, 0.2);
+  padding: 4px 11px; border-radius: 100px; margin-bottom: 14px;
+}
+.doc-wiring section h2 { font-size: clamp(22px, 3.4vw, 32px); margin-bottom: 12px; }
+.doc-wiring .lead { font-size: 17px; color: #3f4f63; max-width: 760px; margin: 0 0 20px; }
+.doc-wiring p { margin: 0 0 14px; }
+.doc-wiring .lead b, .doc-wiring p b { color: var(--ink); }
+
+/* ---------- principle cards ---------- */
+.doc-wiring .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 8px 0 4px; }
+.doc-wiring .pcard {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+  box-shadow: 0 1px 2px rgba(15, 30, 51, 0.04);
+}
+.doc-wiring .pcard .ic { font-size: 24px; }
+.doc-wiring .pcard h3 { font-size: 16px; margin: 10px 0 6px; }
+.doc-wiring .pcard p { font-size: 13.5px; color: var(--muted); margin: 0; line-height: 1.55; }
+
+/* ---------- layer / zone diagram ---------- */
+.doc-wiring .stack { display: flex; flex-direction: column; gap: 10px; margin: 18px 0; }
+.doc-wiring .layer {
+  display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center;
+  background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--accent2);
+  border-radius: 12px; padding: 14px 16px;
+}
+.doc-wiring .layer .lname { font-weight: 800; color: var(--ink); font-size: 14px; }
+.doc-wiring .layer .ldesc { font-size: 13.5px; color: var(--muted); }
+
+/* ---------- tables ---------- */
+.doc-wiring .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); margin: 14px 0 8px; }
+.doc-wiring table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 640px; }
+.doc-wiring thead th {
+  text-align: left; background: var(--surface2); color: var(--ink); font-weight: 700;
+  padding: 11px 14px; border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+.doc-wiring tbody td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; color: #3f4f63; }
+.doc-wiring tbody tr:last-child td { border-bottom: 0; }
+.doc-wiring tbody tr:hover { background: #fafcff; }
+.doc-wiring td .mono, .doc-wiring th .mono { color: var(--ink); }
+.doc-wiring .rec { color: var(--ok); font-weight: 700; }
+.doc-wiring .pill {
+  display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+  background: var(--surface2); border: 1px solid var(--border); color: var(--muted); white-space: nowrap;
+}
+.doc-wiring .pill.good { background: rgba(5,150,105,0.1); border-color: rgba(5,150,105,0.25); color: #047857; }
+.doc-wiring .pill.future { background: rgba(37,99,235,0.1); border-color: rgba(37,99,235,0.25); color: var(--accent); }
+.doc-wiring .pill.legacy { background: rgba(180,83,9,0.1); border-color: rgba(180,83,9,0.25); color: var(--warn); }
+
+/* ---------- callouts ---------- */
+.doc-wiring .note {
+  display: flex; gap: 12px; align-items: flex-start; margin: 16px 0;
+  background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--accent);
+  border-radius: 12px; padding: 14px 16px; font-size: 14px; color: #3f4f63;
+}
+.doc-wiring .note.tip { border-left-color: var(--ok); }
+.doc-wiring .note.warn { border-left-color: var(--warn); }
+.doc-wiring .note .ico { font-size: 18px; line-height: 1.3; }
+.doc-wiring .note b { color: var(--ink); }
+
+/* ---------- cable legend chips ---------- */
+.doc-wiring .legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 2px; }
+.doc-wiring .chip { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #3f4f63; background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: 100px; }
+.doc-wiring .chip i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+/* ---------- "every cable" master grid ---------- */
+.doc-wiring .schedule td:first-child { white-space: nowrap; }
+
+/* ---------- checklist ---------- */
+.doc-wiring .check { list-style: none; padding: 0; margin: 8px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; }
+.doc-wiring .check li { position: relative; padding-left: 28px; font-size: 14.5px; color: #3f4f63; }
+.doc-wiring .check li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--ok); font-weight: 800; }
+.doc-wiring .check li b { color: var(--ink); }
+
+/* ---------- footer note ---------- */
+.doc-wiring .endnote { padding: 26px 0 60px; color: var(--muted); font-size: 13px; }
+.doc-wiring .endnote a { font-weight: 600; }
+
+@media (max-width: 760px) {
+  .doc-wiring .cards { grid-template-columns: 1fr; }
+  .doc-wiring .layer { grid-template-columns: 1fr; gap: 4px; }
+  .doc-wiring .check { grid-template-columns: 1fr; }
+}

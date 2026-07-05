@@ -1,0 +1,149 @@
+/* UniFi BOM & Pricing — page styles.
+   Reuses the shared hero/footer chrome (globals.css). Teal accent so it reads
+   distinctly from the indigo "doors" pages. */
+
+.bom-accent { color: #0d9488; }
+
+/* section heads */
+.sec-head { display: flex; align-items: center; gap: 12px; margin: 40px 0 14px; }
+.sec-head h2 { font-size: clamp(18px, 2.6vw, 22px); }
+.sec-head .ln { flex: 1; height: 1px; background: var(--line); }
+.sec-head .ct { font-size: 12px; color: var(--muted); font-weight: 700; }
+.lead { color: var(--muted); font-size: 14.5px; margin: 0 0 16px; max-width: 800px; line-height: 1.65; }
+
+/* system header strip above each detailed table */
+.sys-head { display: flex; align-items: center; gap: 12px; margin: 8px 0 4px; flex-wrap: wrap; }
+.sys-ic { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; font-size: 20px;
+  background: rgba(13, 148, 136, 0.09); border: 1px solid rgba(13, 148, 136, 0.2); }
+.sys-head .t { font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+.sys-head .brand { font-size: 12px; font-weight: 700; color: #0f766e; background: #ccfbf1; border: 1px solid #99f6e4; padding: 3px 10px; border-radius: 999px; }
+.sys-head .sysSub { font-size: 12.5px; color: var(--muted); margin-left: auto; }
+
+/* tables */
+.tbl-wrap { border: 1px solid var(--line); border-radius: 12px; overflow: auto; background: var(--panel); margin-bottom: 8px; }
+table.bom { width: 100%; border-collapse: collapse; min-width: 580px; }
+table.bom thead th {
+  background: var(--panel2); font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--muted); padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+table.bom thead th.num, table.bom td.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.bom tbody td { padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 13.5px; color: var(--ink); vertical-align: top; }
+table.bom tbody tr:last-child td { border-bottom: none; }
+table.bom tbody tr:hover { background: var(--panel2); }
+table.bom .sub { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* group sub-header row inside a table (Equipment / Installation) */
+.grp td { background: #f0fdfa; color: #0f766e; font-weight: 800; font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase; padding: 9px 14px; }
+/* sub-system divider (Door access / LPR) */
+.subgrp td { background: #eef2ff; color: #3730a3; font-weight: 800; font-size: 12px; padding: 9px 14px; }
+
+/* subtotal row */
+.sub-row td { background: var(--panel2); font-weight: 700; color: var(--ink); }
+.tot-row td { background: #ccfbf1; font-weight: 800; color: #0f766e; border-top: 2px solid #99f6e4; }
+
+/* summary table */
+table.summary tbody td:first-child { font-weight: 700; }
+table.summary .pm td:first-child { font-weight: 700; }
+
+/* callout boxes */
+.box { border-radius: 12px; padding: 14px 16px; font-size: 13.5px; line-height: 1.6; margin-top: 14px; display: flex; gap: 10px; align-items: flex-start; }
+.box.info { background: #f0fdfa; border: 1px solid #99f6e4; color: #115e59; }
+.box.warn { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; }
+.box b { color: inherit; }
+
+.pdf-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 700; color: #0f766e; text-decoration: none; font-size: 14px; border: 1px solid #99f6e4; background: #f0fdfa; padding: 9px 14px; border-radius: 10px; }
+.pdf-link:hover { background: #ccfbf1; }
+
+/* ---- proposal intro / executive summary ---- */
+.intro { background: linear-gradient(135deg, #f0fdfa 0%, #e6fffb 55%, #ffffff 100%); border: 1px solid #99f6e4; border-radius: 16px; padding: 22px 24px; margin: 26px 0 8px; }
+.intro p { font-size: 14.5px; color: #134e4a; line-height: 1.7; margin: 0 0 12px; }
+.intro p:last-child { margin-bottom: 0; }
+.intro b { color: #0f766e; }
+.pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0 4px; }
+@media (max-width: 760px) { .pillars { grid-template-columns: 1fr 1fr; } }
+.pillar { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px; border-top: 3px solid #0d9488; }
+.pillar .pi { font-size: 22px; line-height: 1; }
+.pillar .pt { font-size: 13.5px; font-weight: 800; color: var(--ink); margin: 8px 0 3px; }
+.pillar .pd { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+/* ---- video embeds after a section header ---- */
+.videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 4px 0 18px; }
+.video { position: relative; padding-top: 56.25%; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #000; box-shadow: 0 1px 2px rgba(15,30,51,.06); }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ---- per-system "what you get" highlights ---- */
+.highlights { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.highlights .h { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: #134e4a;
+  background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 999px; padding: 5px 12px; }
+.highlights .h::before { content: "✓"; font-weight: 800; color: #0d9488; }
+
+/* ---- optional add-ons ---- */
+.optional-note { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+table.bom .opt-tot td { background: #fff7ed; font-weight: 800; color: #9a3412; border-top: 2px solid #fed7aa; }
+
+/* ---- closing call-to-action ---- */
+.cta { background: var(--ink); color: #e6eefc; border-radius: 16px; padding: 24px 26px; margin: 26px 0 6px; }
+.cta h3 { color: #fff; font-size: 19px; margin: 0 0 8px; }
+.cta p { font-size: 14px; line-height: 1.65; margin: 0 0 10px; color: #cdd9ee; }
+.cta .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 4px; }
+@media (max-width: 680px) { .cta .steps { grid-template-columns: 1fr; } }
+.cta .step { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 13px 15px; }
+.cta .step .n { font-size: 12px; font-weight: 800; color: #5eead4; }
+.cta .step h4 { color: #fff; font-size: 13.5px; margin: 4px 0 4px; }
+.cta .step p { font-size: 12px; color: #b9c6dd; margin: 0; }
+
+/* ----------------------------------------------------------------
+   Print / PDF — clean A4 layout: drop chrome, keep colours, avoid
+   splitting rows and section heads across pages, repeat table heads.
+   ---------------------------------------------------------------- */
+@media print {
+  @page { size: A4 portrait; margin: 14mm 12mm 16mm; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body { background: #fff !important; }
+  .docbar, .topbar, .grid-bg, .pdf-link { display: none !important; }
+
+  header.hero { padding: 0 0 6px; overflow: visible; }
+  header.hero h1 { font-size: 23px; margin: 6px 0 6px; }
+  header.hero .sub { font-size: 11.5px; max-width: none; }
+  header.hero .meta { font-size: 10px; gap: 4px 16px; margin-top: 10px; }
+  .tag { font-size: 9.5px; padding: 4px 9px; }
+
+  main { padding: 4px 0 0; }
+  .wrap { max-width: none; padding: 0; }
+
+  .sec-head { margin: 16px 0 8px; break-after: avoid; page-break-after: avoid; }
+  .sec-head h2 { font-size: 15px; }
+  .sec-head .ct { font-size: 10px; }
+  .lead { font-size: 10.5px; max-width: none; margin: 0 0 8px; }
+
+  .sys-head { break-inside: avoid; break-after: avoid; page-break-inside: avoid; margin: 6px 0 2px; }
+  .sys-ic { width: 30px; height: 30px; font-size: 16px; }
+  .sys-head .t { font-size: 14px; }
+
+  .tbl-wrap { overflow: visible; border-radius: 6px; break-inside: auto; box-shadow: none; }
+  table.bom { min-width: 0; font-size: 10.5px; }
+  table.bom thead { display: table-header-group; }
+  table.bom thead th { padding: 7px 10px; font-size: 9px; }
+  table.bom tbody td { padding: 6px 10px; font-size: 10.5px; }
+  table.bom tbody tr, .grp td, .subgrp td, .sub-row td, .tot-row td {
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  table.bom .sub { font-size: 9px; }
+
+  .box { break-inside: avoid; page-break-inside: avoid; font-size: 10px; padding: 10px 12px; margin-top: 10px; }
+
+  /* videos can't print — drop them; keep everything else tidy */
+  .videos { display: none !important; }
+  .intro { break-inside: avoid; padding: 12px 14px; margin: 10px 0 6px; }
+  .intro p { font-size: 10.5px; margin: 0 0 6px; }
+  .pillars { gap: 8px; margin: 10px 0 2px; }
+  .pillar { padding: 8px 10px; break-inside: avoid; }
+  .pillar .pi { font-size: 16px; }
+  .pillar .pt { font-size: 11px; margin: 5px 0 2px; }
+  .pillar .pd { font-size: 9.5px; }
+  .highlights { gap: 5px; margin: 0 0 8px; }
+  .highlights .h { font-size: 9.5px; padding: 3px 9px; break-inside: avoid; }
+  .cta { background: #0f1e33 !important; break-inside: avoid; padding: 14px 16px; }
+  .cta .steps { gap: 8px; }
+  .optional-note { font-size: 9.5px; }
+}

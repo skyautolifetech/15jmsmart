@@ -1,0 +1,57 @@
+/* Electrical Works — Preliminary Costing. Scoped styles; blue "electrical"
+   accent to match the review page family. */
+
+.cost-accent { color: #1d4ed8; }
+
+.doc-costing .sec-head { display: flex; align-items: center; gap: 12px; margin: 40px 0 14px; }
+.doc-costing .sec-head h2 { font-size: clamp(18px, 2.6vw, 22px); }
+.doc-costing .sec-head .ln { flex: 1; height: 1px; background: var(--line); }
+.doc-costing .sec-head .ct { font-size: 12px; color: var(--muted); font-weight: 700; }
+.doc-costing .lead { color: var(--muted); font-size: 14.5px; margin: 0 0 16px; max-width: 800px; line-height: 1.65; }
+
+/* preliminary banner (same voice as the review page) */
+.doc-costing .prelim { background: #fffbeb; border: 2px solid #f59e0b; border-radius: 14px; padding: 18px 20px; margin: 26px 0 6px; display: flex; gap: 12px; align-items: flex-start; }
+.doc-costing .prelim .ic { font-size: 22px; line-height: 1.2; }
+.doc-costing .prelim h3 { font-size: 15px; font-weight: 800; color: #92400e; margin: 0 0 6px; }
+.doc-costing .prelim p { font-size: 13.5px; color: #78350f; margin: 0; line-height: 1.6; }
+.doc-costing .prelim b { color: #7c2d12; }
+
+/* tables */
+.doc-costing .tbl-wrap { border: 1px solid var(--line); border-radius: 12px; overflow: auto; background: var(--panel); margin-bottom: 8px; }
+.doc-costing table.cost { width: 100%; border-collapse: collapse; min-width: 620px; }
+.doc-costing table.cost thead th { background: var(--panel2); font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.doc-costing table.cost thead th.num, .doc-costing table.cost td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.doc-costing table.cost tbody td { padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 13.5px; color: var(--ink); vertical-align: top; }
+.doc-costing table.cost tbody tr:last-child td { border-bottom: none; }
+.doc-costing table.cost tbody tr:hover { background: var(--panel2); }
+.doc-costing table.cost .sub { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.doc-costing .grp td { background: #eef4fc; color: #1e40af; font-weight: 800; font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase; padding: 9px 14px; }
+.doc-costing .sub-row td { background: var(--panel2); font-weight: 700; color: var(--ink); }
+.doc-costing .tot-row td { background: #dbeafe; font-weight: 800; color: #1e40af; border-top: 2px solid #93c5fd; }
+.doc-costing .grand-row td { background: #fffbeb; font-weight: 800; color: #92400e; border-top: 2px solid #fde68a; }
+
+/* gap cards (why +50%) */
+.doc-costing .gaps { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+@media (max-width: 720px) { .doc-costing .gaps { grid-template-columns: 1fr; } }
+.doc-costing .gap { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid #f59e0b; border-radius: 10px; padding: 13px 15px; }
+.doc-costing .gap h4 { font-size: 13.5px; margin: 0 0 4px; color: var(--ink); }
+.doc-costing .gap p { font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.55; }
+
+/* callouts + links */
+.doc-costing .box { border-radius: 12px; padding: 14px 16px; font-size: 13.5px; line-height: 1.6; margin-top: 14px; display: flex; gap: 10px; align-items: flex-start; }
+.doc-costing .box.info { background: #eef4fc; border: 1px solid #c7d7f2; color: #1e40af; }
+.doc-costing .pdf-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.doc-costing .pdf-row a { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: #1d4ed8; text-decoration: none; font-size: 13.5px; border: 1px solid #c7d7f2; background: #eef4fc; padding: 9px 14px; border-radius: 10px; }
+.doc-costing .pdf-row a:hover { background: #e0ebfa; }
+
+/* print */
+@media print {
+  @page { size: A4 portrait; margin: 14mm 12mm 16mm; }
+  .doc-costing * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .docbar { display: none !important; }
+  .doc-costing .tbl-wrap { overflow: visible; }
+  .doc-costing table.cost { min-width: 0; font-size: 10.5px; }
+  .doc-costing table.cost thead { display: table-header-group; }
+  .doc-costing table.cost tbody tr, .doc-costing .grp td, .doc-costing .sub-row td, .doc-costing .tot-row td, .doc-costing .grand-row td { break-inside: avoid; }
+  .doc-costing .prelim, .doc-costing .gap, .doc-costing .box { break-inside: avoid; }
+}

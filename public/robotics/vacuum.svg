@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Robot vacuum on its auto-empty dock">
+  <defs>
+    <linearGradient id="vbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eafaff"/>
+      <stop offset="1" stop-color="#eef3ff"/>
+    </linearGradient>
+    <linearGradient id="vbody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d7dfee"/>
+    </linearGradient>
+    <linearGradient id="vdock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3f0ff"/>
+      <stop offset="1" stop-color="#d8d2f0"/>
+    </linearGradient>
+    <radialGradient id="vglow" cx="0.5" cy="0.5" r="0.6">
+      <stop offset="0" stop-color="#06b6d4" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="420" fill="url(#vbg)"/>
+  <ellipse cx="300" cy="250" rx="220" ry="160" fill="url(#vglow)"/>
+
+  <!-- auto-empty dock / tower -->
+  <g stroke="#a99fce" stroke-width="2">
+    <rect x="430" y="120" width="92" height="180" rx="18" fill="url(#vdock)"/>
+    <rect x="448" y="142" width="56" height="70" rx="10" fill="#ffffff"/>
+    <circle cx="476" cy="177" r="16" fill="#7c3aed" opacity="0.85"/>
+    <rect x="452" y="226" width="48" height="8" rx="4" fill="#b9aee0"/>
+    <rect x="452" y="242" width="48" height="8" rx="4" fill="#b9aee0"/>
+    <!-- dock ramp -->
+    <path d="M430 300 l-70 0 l-18 0" fill="none"/>
+    <path d="M360 300 l70 0 l0 8 l-70 0 z" fill="#cfc6ec"/>
+  </g>
+
+  <!-- floor shadow -->
+  <ellipse cx="232" cy="306" rx="118" ry="22" fill="#0f1e33" opacity="0.10"/>
+
+  <!-- robot vacuum (slight top-down) -->
+  <g stroke="#9aa8c2" stroke-width="2">
+    <ellipse cx="232" cy="262" rx="138" ry="78" fill="url(#vbody)"/>
+    <ellipse cx="232" cy="256" rx="138" ry="78" fill="url(#vbody)"/>
+    <!-- top inset ring -->
+    <ellipse cx="232" cy="252" rx="112" ry="62" fill="#eef2f9"/>
+    <!-- LiDAR turret -->
+    <ellipse cx="232" cy="240" rx="40" ry="24" fill="#1b2440" stroke="none"/>
+    <ellipse cx="232" cy="234" rx="40" ry="24" fill="#27324f" stroke="none"/>
+    <ellipse cx="232" cy="231" rx="22" ry="12" fill="#06b6d4" opacity="0.9" stroke="none"/>
+    <!-- control button -->
+    <circle cx="232" cy="288" r="9" fill="#ffffff" stroke="#c2cce0"/>
+    <!-- LiDAR scan beams -->
+    <path d="M232 234 L96 210 M232 234 L120 296 M232 234 L344 300" stroke="#06b6d4" stroke-width="2" opacity="0.35" stroke-dasharray="5 7"/>
+  </g>
+</svg>

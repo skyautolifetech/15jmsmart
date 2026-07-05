@@ -1,0 +1,314 @@
+<!-- ============================================================
+     Future-Proof Home Wiring & Cabling — editorial guide
+     Researched June 2026. Grounded in ANSI/TIA-570 & 568,
+     ISO/IEC 11801, BICSI, IEEE 802.3, HDBaseT, KNX, DALI.
+     ============================================================ -->
+
+<section class="w-hero">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <span class="tag">🧬 Infrastructure Reference · Researched Jun 2026</span>
+    <h1>Every cable in a <span class="hl">future-proof</span> home.</h1>
+    <p class="sub">A luxury home is only as good as the wires buried in its walls. Screens, lighting, climate, audio, security and the network all ride on a cabling backbone that must outlive the gadgets plugged into it. This is a complete map of that infrastructure — <b>every cable, where it runs, and how to specify it</b> so the house is still ready a decade from now.</p>
+    <div class="meta">
+      <div>Topology&nbsp;<b>Home-run star to a central rack</b></div>
+      <div>Backbone&nbsp;<b>Cat6A + singlemode fibre</b></div>
+      <div>Standards&nbsp;<b>TIA-570 / 568 · ISO/IEC 11801 · BICSI</b></div>
+      <div>Horizon&nbsp;<b>Wi-Fi 7 · PoE++ · 8K · AV-over-IP</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 · PHILOSOPHY ============ -->
+<section id="philosophy">
+  <div class="wrap">
+    <span class="sec-tag">01 · The Principle</span>
+    <h2>Structured cabling: one star, copper <i>and</i> fibre to every room.</h2>
+    <p class="lead">"Future-proof" is not a brand of cable — it is a <b>discipline</b>. You cannot predict the gadgets of 2035, but you can guarantee the pathways and the backbone that will carry them. Three rules do almost all of the work.</p>
+    <div class="cards">
+      <div class="pcard">
+        <div class="ic">🏠</div>
+        <h3>Home-run star topology</h3>
+        <p>Every outlet runs back, unbroken, to one central rack — no daisy-chains, no hidden splices. Any room can be re-purposed by re-patching at the rack, not by opening a wall. This is the core of ANSI/TIA-570 residential cabling.</p>
+      </div>
+      <div class="pcard">
+        <div class="ic">➕</div>
+        <h3>Over-provision &amp; leave conduit</h3>
+        <p>Cable is cheap during construction and ruinously expensive afterwards. Pull more than you need, and run <b>empty conduit with pull-strings</b> to every room, the roof, the garden and the gate so tomorrow's cable goes in without demolition.</p>
+      </div>
+      <div class="pcard">
+        <div class="ic">📐</div>
+        <h3>Standards-based &amp; documented</h3>
+        <p>Specify to TIA-568/570, ISO/IEC 11801 and BICSI; bond and earth to TIA-607; keep an as-built drawing and label both ends of every cable. An undocumented installation is unmaintainable, however good the copper.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 · CENTRAL RACK ============ -->
+<section id="rack">
+  <div class="wrap">
+    <span class="sec-tag">02 · The Central Hub</span>
+    <h2>The communications rack — where every cable comes home.</h2>
+    <p class="lead">All those home-runs converge in one cool, central, accessible place — ideally a dedicated utility/MEP room, never a hot attic. A <b>12U+ rack or structured-media enclosure</b> houses the brains of the house.</p>
+    <div class="stack">
+      <div class="layer"><div class="lname">Patch panels</div><div class="ldesc">24-port Cat6A shielded panels terminate every horizontal copper run; a fibre patch/splice tray lands the optical backbone. Bonded to the rack earth bar with 14&nbsp;AWG.</div></div>
+      <div class="layer"><div class="lname">Core switching</div><div class="ldesc">A managed PoE++ switch (≥60–90&nbsp;W budget) feeds APs, cameras, phones, shades and PoE lighting; a 10G (SFP+) aggregation/uplink ties switches and the gateway together.</div></div>
+      <div class="layer"><div class="lname">Gateway &amp; services</div><div class="ldesc">Router/firewall, NVR for CCTV, the smart-home/automation controller, AV-over-IP encoders and any matrix switcher.</div></div>
+      <div class="layer"><div class="lname">Power &amp; protection</div><div class="ldesc">Dedicated 20&nbsp;A circuit, a Type&nbsp;2 SPD and a rack UPS (line-interactive, 1500–2000&nbsp;VA) for clean ride-through and graceful shutdown.</div></div>
+      <div class="layer"><div class="lname">Earth &amp; cooling</div><div class="ldesc">A copper bonding busbar (TIA-607) ties every chassis and cable shield to the building earth; active ventilation keeps the cabinet 15–30&nbsp;°C.</div></div>
+    </div>
+    <div class="note tip"><span class="ico">📍</span><span><b>Site it well.</b> Central (to keep every run under the 90&nbsp;m horizontal limit), cool, dry, lockable, and with spare conduit feeding into it. A basement MEP room or a purpose-built services cupboard beats a garage or attic every time.</span></div>
+  </div>
+</section>
+
+<!-- ============ 03 · DATA / NETWORK ============ -->
+<section id="data">
+  <div class="wrap">
+    <span class="sec-tag">03 · Data &amp; Network</span>
+    <h2>Twisted-pair copper — the workhorse of the house.</h2>
+    <p class="lead">Balanced twisted-pair (the "Ethernet cable") carries data <i>and</i>, via PoE, power. The category sets the ceiling: pick once, live with it for a decade. For a future-proof home the answer is <b class="rec">Cat6A as the universal minimum</b>, run at least 2 drops to every room and 3–4 to media walls and desks. In TIA-570 terms this is a <b>Grade 3</b> home (Cat6A everywhere); add a fibre backbone and you reach <b>Grade 4</b>.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Category</th><th>Bandwidth</th><th>Max speed @ 100&nbsp;m</th><th>Notable</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td><span class="mono">Cat5e</span></td><td>100&nbsp;MHz</td><td>1&nbsp;GbE (2.5G short)</td><td>Legacy minimum</td><td><span class="pill legacy">Don't install new</span></td></tr>
+          <tr><td><span class="mono">Cat6</span></td><td>250&nbsp;MHz</td><td>1&nbsp;GbE (10G ≤ ~37&nbsp;m)</td><td>Cheap, bulky for 10G</td><td><span class="pill">Short runs only</span></td></tr>
+          <tr><td><span class="mono">Cat6A</span></td><td>500&nbsp;MHz</td><td><b>10&nbsp;GbE @ full 100&nbsp;m</b></td><td>Full PoE++ (90&nbsp;W); Wi-Fi 7 backbone</td><td><span class="pill good">Recommended baseline</span></td></tr>
+          <tr><td><span class="mono">Cat8</span></td><td>2000&nbsp;MHz</td><td>25 / 40&nbsp;GbE (≤ 30&nbsp;m)</td><td>Shielded; data-centre / rack jumpers</td><td><span class="pill future">Short backbone only</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Shielding: plain <span class="mono">U/UTP</span> is fine in a low-interference home; <span class="mono">F/UTP</span> or <span class="mono">S/FTP</span> (foil/braid) is worth it near mains runs, AV gear and for the cleanest 10G margins — and is effectively required for HDBaseT video. Skip Cat7/7A: it never got standard RJ-45 connectors and Cat6A/Cat8 bypassed it.</p>
+    <h3 style="margin:18px 0 8px;font-size:17px">Power over Ethernet — one cable for data <i>and</i> power</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Standard</th><th>Name</th><th>Power at device</th><th>Typical loads</th></tr></thead>
+        <tbody>
+          <tr><td><span class="mono">802.3af</span></td><td>PoE (Type 1)</td><td>12.95&nbsp;W</td><td>VoIP phones, basic APs, sensors</td></tr>
+          <tr><td><span class="mono">802.3at</span></td><td>PoE+ (Type 2)</td><td>25.5&nbsp;W</td><td>Wi-Fi APs, PTZ cameras, door controllers</td></tr>
+          <tr><td><span class="mono">802.3bt</span></td><td>PoE++ (Type 3)</td><td>51&nbsp;W</td><td>Wi-Fi 7 APs, video phones, motorised shades</td></tr>
+          <tr><td><span class="mono">802.3bt</span></td><td>PoE++ (Type 4)</td><td>71.3&nbsp;W</td><td>PoE lighting, displays, building IoT</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><span class="ico">📶</span><span><b>Wi-Fi 7 changes the wall.</b> Modern APs (Wi-Fi 6E/7) can exceed 1&nbsp;Gbps over the air, so their wired uplink must be multi-gig (2.5/5/10G). That is only safe on <b>Cat6A</b> — another reason it is the floor, not the ceiling, for a luxury home.</span></div>
+  </div>
+</section>
+
+<!-- ============ 04 · FIBRE ============ -->
+<section id="fibre">
+  <div class="wrap">
+    <span class="sec-tag">04 · Fibre Backbone</span>
+    <h2>Glass for the backbone — and increasingly, to the room.</h2>
+    <p class="lead">Copper tops out near 10G over 100&nbsp;m; fibre does not care about distance or electrical noise and upgrades by swapping the optics, not the cable. Run fibre between rack locations now, and pull spare strands to media rooms and the study for the decade ahead.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Type</th><th>Grade</th><th>Reach (10–40G)</th><th>Best for</th></tr></thead>
+        <tbody>
+          <tr><td>Multimode</td><td><span class="mono">OM3</span> (aqua)</td><td>10G ≤ 300&nbsp;m</td><td>Existing/short backbones</td></tr>
+          <tr><td>Multimode</td><td><span class="mono">OM4</span> (aqua/violet)</td><td>10G ≤ 400&nbsp;m · 100G ≤ 150&nbsp;m</td><td>In-building backbone</td></tr>
+          <tr><td>Multimode</td><td><span class="mono">OM5</span> (lime)</td><td>Wideband (SWDM) high-density</td><td>High-bandwidth AV-over-IP</td></tr>
+          <tr><td>Singlemode</td><td><span class="mono">OS2</span> (yellow)</td><td><b>10/40/100G, km-class</b></td><td class="rec">Future-proof home backbone</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Two sensible choices. <b>OM4/OM5 multimode</b> is the traditional in-building backbone — cheaper optics, ample distance for any house. <b class="rec">Singlemode OS2</b> is the ultimate future-proof pick: the fibre is inexpensive, distance is effectively unlimited, and you raise speed simply by swapping the transceivers at each end — so the glass never needs replacing. Terminate either on <span class="mono">LC</span> duplex connectors. "Fibre-to-the-room" — a couple of strands beside the Cat6A at media rooms and the study — is the cheapest insurance you can buy against whatever comes after 10G.</p>
+  </div>
+</section>
+
+<!-- ============ 05 · COAX ============ -->
+<section id="coax">
+  <div class="wrap">
+    <span class="sec-tag">05 · Coax</span>
+    <h2>Coaxial — declining, but still pull it.</h2>
+    <p class="lead">IPTV and streaming have eclipsed coax, but it remains the medium for terrestrial/satellite aerials, FM/DAB, some CCTV and cable-modem (DOCSIS) service. It is trivially cheap to include during the first fix and impossible to retrofit cleanly.</p>
+    <p>Run <b><span class="mono">RG6</span> quad-shield</b> from the rack to TV walls and any dish/aerial location (use <span class="mono">RG11</span> for long runs beyond ~50&nbsp;m). One or two coax to each media wall — terminated at the rack — covers every realistic aerial/satellite scenario without committing the house to it.</p>
+  </div>
+</section>
+
+<!-- ============ 06 · VIDEO / AV ============ -->
+<section id="av">
+  <div class="wrap">
+    <span class="sec-tag">06 · Video &amp; AV Distribution</span>
+    <h2>Moving 4K/8K around the house.</h2>
+    <p class="lead">HDMI 2.1 carries 48&nbsp;Gbps (8K60, 4K120) — but only about <b>3&nbsp;m over passive copper</b>. Distributing video to other rooms means choosing a transport, and all the good ones ride on the Cat6A you are already pulling, or on fibre.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Method</th><th>Carries</th><th>Distance</th><th>Pull</th></tr></thead>
+        <tbody>
+          <tr><td><b>HDMI 2.1</b> (passive)</td><td>48&nbsp;Gbps, 8K60</td><td>~3&nbsp;m</td><td>In-room only</td></tr>
+          <tr><td><b>HDBaseT</b></td><td>4K (8K30) + audio + USB + 1G Ethernet + control + power ("5Play")</td><td>~100&nbsp;m over Cat6A</td><td><span class="mono">Cat6A U/FTP</span></td></tr>
+          <tr><td><b>Active Optical HDMI</b> (AOC)</td><td>48&nbsp;Gbps, 8K60</td><td>up to ~90&nbsp;m</td><td>Fibre HDMI in conduit</td></tr>
+          <tr><td><b>AV-over-IP</b> (SDVoE / Dante&nbsp;AV)</td><td>4K60 4:4:4, &lt;1&nbsp;ms latency, unlimited endpoints</td><td>~100&nbsp;m / fibre</td><td><span class="mono">Cat6A</span> on a 10G network</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note tip"><span class="ico">🎬</span><span><b>The future-proof move:</b> standardise on <b>Cat6A home-runs to every display</b> plus an <b>empty conduit</b> on the long/important runs. That single decision lets you deploy HDBaseT today and migrate to 10G AV-over-IP — or pull a fibre AOC for 8K — later, with no wall surgery.</span></div>
+  </div>
+</section>
+
+<!-- ============ 07 · AUDIO / SPEAKER ============ -->
+<section id="audio">
+  <div class="wrap">
+    <span class="sec-tag">07 · Audio &amp; Speaker</span>
+    <h2>Distributed audio &amp; in-wall speaker cable.</h2>
+    <p class="lead">Multiroom audio splits into two worlds: analogue <b>speaker cable</b> from an amplifier to passive in-wall/in-ceiling speakers, and digital <b>audio-over-IP</b> (Dante) that rides the network to powered endpoints. A luxury home usually does both.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Run length</th><th>Speaker gauge</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>≤ ~15&nbsp;m</td><td><span class="mono">16&nbsp;AWG</span></td><td>Short in-wall runs, 8&nbsp;Ω</td></tr>
+          <tr><td>~15–30&nbsp;m</td><td><span class="mono">14&nbsp;AWG</span></td><td>Standard distributed audio</td></tr>
+          <tr><td>&gt; 30&nbsp;m or 4&nbsp;Ω</td><td><span class="mono">12&nbsp;AWG</span></td><td>Long runs / low impedance</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>In-wall and in-ceiling cable must carry the right <b>fire rating</b>: <span class="mono">CL2/CL3</span> for in-wall, <span class="mono">CMR</span> for vertical risers, <span class="mono">CMP</span> (plenum, low-smoke) where cable shares an air-handling space. A higher rating always substitutes for a lower one. Keep speaker pairs <b>15–30&nbsp;cm clear of mains</b> to avoid hum. For digital distribution, <b>Dante audio over Cat6A</b> delivers lossless 24/32-bit audio with sub-millisecond latency and collapses dozens of analogue runs onto the network backbone.</p>
+  </div>
+</section>
+
+<!-- ============ 08 · CONTROL & LIGHTING BUSES ============ -->
+<section id="control">
+  <div class="wrap">
+    <span class="sec-tag">08 · Control &amp; Lighting Buses</span>
+    <h2>The nervous system: control &amp; lighting wiring.</h2>
+    <p class="lead">Lighting, blinds, HVAC, scenes and keypads talk over a dedicated low-voltage <b>control bus</b>. Wired buses are immune to the Wi-Fi congestion that plagues wireless-only homes — in a bespoke install they are the backbone, with wireless as the convenient overlay.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>System</th><th>Cable</th><th>Bus voltage</th><th>Reach / topology</th></tr></thead>
+        <tbody>
+          <tr><td><b>KNX</b> (open, ISO/IEC&nbsp;14543)</td><td>Green TP <span class="mono">2×2×0.8&nbsp;mm</span></td><td>~30&nbsp;V&nbsp;DC</td><td>1000&nbsp;m/line, 64 devices; line/star/tree</td></tr>
+          <tr><td><b>Lutron</b> HomeWorks</td><td>Twisted pair, ≥12&nbsp;AWG</td><td>24&nbsp;V&nbsp;DC</td><td>~610&nbsp;m; free topology</td></tr>
+          <tr><td><b>Crestron</b> Cresnet</td><td>18/22 or 12/22 AWG + shield</td><td>24&nbsp;V&nbsp;DC</td><td>~915&nbsp;m; star or daisy-chain</td></tr>
+          <tr><td><b>Control4</b></td><td>18+22/24&nbsp;AWG (RS-485)</td><td>48&nbsp;V&nbsp;DC</td><td>~1219&nbsp;m star / 305&nbsp;m chain</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 style="margin:20px 0 8px;font-size:17px">Lighting control specifically</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Protocol</th><th>Wiring</th><th>Why / where</th></tr></thead>
+        <tbody>
+          <tr><td><b>DALI / DALI-2</b></td><td>2-core, <b>polarity-free</b>, ~16&nbsp;V; 64 gear/line, ≤300&nbsp;m</td><td class="rec">Modern addressable dimming, scenes, tunable-white, ballast feedback &amp; diagnostics</td></tr>
+          <tr><td>0–10&nbsp;V</td><td>Shielded pair (purple/pink), ≤~100&nbsp;m</td><td>Simple analogue dimming; shielding mandatory or it flickers</td></tr>
+          <tr><td>DMX512</td><td>120&nbsp;Ω pair, daisy-chain, terminated</td><td>Colour-change / theatrical effects (home cinema)</td></tr>
+          <tr><td>LV DC strip</td><td>12/24&nbsp;V, 12–18&nbsp;AWG (24&nbsp;V for long runs)</td><td>Cove, under-cabinet &amp; accent lighting</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><span class="ico">🕹️</span><span><b>Shades &amp; blinds:</b> pull a <b>2-core low-voltage cable (24&nbsp;V, 16–18&nbsp;AWG)</b> home-run to every motorised shade head-rail, plus the control wire for your platform. Even if you start wireless, the wire means no flat batteries and no dropped commands later.</span></div>
+  </div>
+</section>
+
+<!-- ============ 09 · SECURITY / SURVEILLANCE / ACCESS ============ -->
+<section id="security">
+  <div class="wrap">
+    <span class="sec-tag">09 · Security · Surveillance · Access</span>
+    <h2>Cameras, alarms &amp; door access.</h2>
+    <p class="lead">Modern security is just another tenant on the structured-cabling backbone — which is exactly why it should be planned with it, not bolted on afterwards.</p>
+    <div class="cards">
+      <div class="pcard"><div class="ic">📹</div><h3>IP CCTV on Cat6A + PoE</h3><p>One Cat6A per camera carries video <i>and</i> power; the NVR lives in the rack. This has fully displaced analogue coax — scalable, higher-resolution and integrated with the rest of the network. Add an LPR camera with its own run at the gate.</p></div>
+      <div class="pcard"><div class="ic">🚨</div><h3>Alarm &amp; sensors</h3><p>Home-run <b>18&nbsp;AWG, 4-conductor</b> from every door/window contact, PIR and siren back to the alarm panel. 4-core (vs 2-core) leaves spare conductors for power or future supervision.</p></div>
+      <div class="pcard"><div class="ic">🔑</div><h3>Access control — use OSDP</h3><p>Wire readers on <b>OSDP over RS-485</b> (encrypted, bidirectional, daisy-chainable to ~1200&nbsp;m), not legacy unencrypted Wiegand. Power strikes/maglocks at <b>24&nbsp;V</b> (less voltage drop than 12&nbsp;V) with REX and door-position contacts.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 · POWER ============ -->
+<section id="power">
+  <div class="wrap">
+    <span class="sec-tag">10 · Power Infrastructure</span>
+    <h2>Clean, protected, zoned power.</h2>
+    <p class="lead">All the data in the world is useless on dirty or fragile power. A future-proof home zones its power, protects against surges, and is ready for solar, storage and electric vehicles.</p>
+    <ul class="check">
+      <li><b>Zoned sub-boards</b> — a distribution board per zone (per floor/wing) so a fault is local and loads are manageable.</li>
+      <li><b>Coordinated SPDs</b> — Type&nbsp;1 at the intake, Type&nbsp;2 at each board, Type&nbsp;3 at sensitive AV; short leads matter.</li>
+      <li><b>UPS + standby</b> — a rack UPS for the network/automation; ATS-ready feed for a standby generator.</li>
+      <li><b>Clean earth for AV</b> — a dedicated/isolated equipment earth for the home-theatre and audio chain.</li>
+      <li><b>Separate power from data</b> — different conduits; where they must cross, cross at 90° with spacing to kill EMI.</li>
+      <li><b>Solar / battery ready</b> — DC string conduit to the roof and a wall budget for an ESS (LiFePO4) inverter.</li>
+      <li><b>EV charging</b> — a dedicated circuit with <b>Type-B RCD or RDC-DD</b> DC-fault protection, sized at 125% continuous, V2H-ready.</li>
+      <li><b>Spare ways &amp; capacity</b> — spare breakers and conduit so adding a load never means a rewire.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 11 · PATHWAYS ============ -->
+<section id="pathways">
+  <div class="wrap">
+    <span class="sec-tag">11 · Pathways &amp; Future-Proofing</span>
+    <h2>Conduit is the real future-proofing.</h2>
+    <p class="lead">Cable categories get superseded; <b>pathways are forever</b>. The single highest-value decision in the whole build is generous, accessible, documented conduit — because it turns every future upgrade from demolition into a 20-minute cable pull.</p>
+    <ul class="check">
+      <li><b>Size for growth</b> — min. 25&nbsp;mm (1") conduit; fill to ≤40% so there is room to add later.</li>
+      <li><b>Separate sleeves per room</b> — distinct ways for data, power and a spare empty run.</li>
+      <li><b>Pull-strings everywhere</b> — leave a string in every conduit, including the empty ones.</li>
+      <li><b>Spare conduit to the edges</b> — roof (solar/aerial), garden (lighting/security) and gate (LPR/intercom).</li>
+      <li><b>Service loops</b> — leave slack at both ends so cables can be re-terminated or moved.</li>
+      <li><b>Derate for bends</b> — every 90° bend cuts pulling capacity; keep runs gentle and accessible.</li>
+      <li><b>Label both ends</b> — every cable, at origin and destination, to a consistent scheme.</li>
+      <li><b>As-built drawing</b> — a floor-plan overlay of routes, with photos before the walls close.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 12 · MASTER CABLE SCHEDULE ============ -->
+<section id="schedule">
+  <div class="wrap">
+    <span class="sec-tag">12 · The Master Cable Schedule</span>
+    <h2>Every cable, in one table.</h2>
+    <p class="lead">The complete first-fix list for a luxury, future-proof home — what to pull, where it goes, and how to specify it. Everything is a home-run back to the central rack unless noted.</p>
+    <div class="tbl-wrap">
+      <table class="schedule">
+        <thead><tr><th>System</th><th>Cable</th><th>Spec</th><th>Runs to</th><th>Max distance</th></tr></thead>
+        <tbody>
+          <tr><td>Data / network</td><td><span class="mono">Cat6A</span> U/FTP</td><td>10G, PoE++ 90&nbsp;W, CMR/CMP</td><td>2–4 per room, every desk &amp; TV</td><td>100&nbsp;m</td></tr>
+          <tr><td>Wi-Fi backbone</td><td><span class="mono">Cat6A</span></td><td>Multi-gig uplink to each AP</td><td>Ceiling AP points, every floor</td><td>100&nbsp;m</td></tr>
+          <tr><td>Backbone / FTTR</td><td><span class="mono">OM4/OM5</span> or <span class="mono">OS2</span> fibre</td><td>LC duplex, 10/40/100G-ready</td><td>Rack↔rack, media rooms, study</td><td>OS2 km-class</td></tr>
+          <tr><td>TV / aerial / SAT</td><td><span class="mono">RG6</span> quad-shield coax</td><td>RG11 for long runs</td><td>TV walls, dish/aerial</td><td>~50&nbsp;m (RG6)</td></tr>
+          <tr><td>Video distribution</td><td><span class="mono">Cat6A</span> U/FTP + empty conduit</td><td>HDBaseT now, AV-over-IP/AOC later</td><td>Every display</td><td>100&nbsp;m</td></tr>
+          <tr><td>Speakers</td><td>12–16&nbsp;AWG speaker</td><td>CL2/CL3, CMP in plenum</td><td>In-ceiling / in-wall speakers</td><td>by gauge</td></tr>
+          <tr><td>Audio-over-IP</td><td><span class="mono">Cat6A</span> (Dante)</td><td>Lossless 24/32-bit</td><td>Powered audio endpoints</td><td>100&nbsp;m</td></tr>
+          <tr><td>Control bus</td><td>KNX TP / Cresnet / Control4</td><td>Per platform, low-voltage</td><td>Keypads, gateways, every zone</td><td>0.6–1.2&nbsp;km</td></tr>
+          <tr><td>Lighting control</td><td>DALI-2 2-core (+ 0–10&nbsp;V spare)</td><td>Polarity-free; shielded for 0–10&nbsp;V</td><td>Drivers, dimmers, panels</td><td>300&nbsp;m</td></tr>
+          <tr><td>Accent lighting</td><td>12/24&nbsp;V DC, 12–18&nbsp;AWG</td><td>24&nbsp;V for long runs</td><td>Cove, under-cabinet, landscape</td><td>by drop</td></tr>
+          <tr><td>Motorised shades</td><td>2-core LV 16–18&nbsp;AWG</td><td>24&nbsp;V + control wire</td><td>Each shade head-rail</td><td>50–100&nbsp;ft</td></tr>
+          <tr><td>CCTV</td><td><span class="mono">Cat6A</span> + PoE</td><td>IP cameras; LPR at gate</td><td>Every camera → NVR</td><td>100&nbsp;m</td></tr>
+          <tr><td>Alarm / sensors</td><td>18&nbsp;AWG 4-conductor</td><td>Stranded, multi-zone</td><td>Contacts, PIRs, sirens → panel</td><td>by load</td></tr>
+          <tr><td>Door access</td><td>OSDP over RS-485 + reader/lock cable</td><td>Encrypted; 24&nbsp;V locks</td><td>Doors, gate</td><td>~1200&nbsp;m</td></tr>
+          <tr><td>EV charging</td><td>Dedicated mains circuit</td><td>Type-B RCD / RDC-DD, V2H-ready</td><td>Garage / carport</td><td>—</td></tr>
+          <tr><td>Solar / storage</td><td>DC string + ESS conduit</td><td>Empty conduit to roof + plant wall</td><td>Roof ↔ inverter/battery</td><td>—</td></tr>
+          <tr><td>Spare / future</td><td>Empty conduit + pull-string</td><td>≥25&nbsp;mm, ≤40% future fill</td><td>Every room, roof, garden, gate</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note warn"><span class="ico">⚠️</span><span><b>Quantities are illustrative.</b> Exact counts, gauges and protective devices must follow a proper design to the local wiring code (in Singapore, <b>SS&nbsp;638</b>) and the chosen AV/automation platforms. Use this as the checklist, not the issued drawing.</span></div>
+  </div>
+</section>
+
+<!-- ============ 13 · CHECKLIST ============ -->
+<section id="checklist">
+  <div class="wrap">
+    <span class="sec-tag">13 · The Future-Proofing Test</span>
+    <h2>Ten questions that decide whether a home is really future-proof.</h2>
+    <ul class="check">
+      <li>Does <b>every</b> outlet home-run to one central rack?</li>
+      <li>Is <b>Cat6A</b> (not Cat6/5e) the universal minimum?</li>
+      <li>Is there <b>singlemode fibre</b> in the backbone — and to key rooms?</li>
+      <li>Is there <b>empty conduit with pull-string</b> to every room?</li>
+      <li>Do spare conduits reach the <b>roof, garden and gate</b>?</li>
+      <li>Is the rack <b>cool, central, powered, earthed</b> and on a UPS?</li>
+      <li>Is the <b>lighting/control bus wired</b>, not wireless-only?</li>
+      <li>Is power <b>zoned, surge-protected</b> and EV/solar-ready?</li>
+      <li>Are <b>both ends of every cable labelled</b>?</li>
+      <li>Does an <b>as-built drawing</b> exist, with pre-closure photos?</li>
+    </ul>
+  </div>
+</section>
+
+<div class="endnote">
+  <div class="wrap">
+    <p><b>Researched June 2026.</b> Figures and recommendations are drawn from current structured-cabling and home-technology practice — ANSI/TIA-570 &amp; 568, ISO/IEC 11801, BICSI, IEEE&nbsp;802.3 (PoE), the HDBaseT Alliance, KNX, the DALI Alliance, and manufacturer guidance (Lutron, Crestron, Control4, Ubiquiti). They are a planning reference, not a substitute for a wiring design certified to your local code (<span class="mono">SS&nbsp;638 / BS&nbsp;7671</span>).</p>
+  </div>
+</div>

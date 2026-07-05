@@ -1,0 +1,234 @@
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-eyebrow">Project document</div>
+    <h1>Stair Lighting Plan</h1>
+    <div class="header-meta">
+      <span>📅 June 2026</span>
+      <span>🏠 4 flights — Basement to L3</span>
+      <span>⚡ 24V LED system</span>
+    </div>
+  </div>
+
+  <!-- Flights -->
+  <div class="section">
+    <div class="section-title">Flight layout</div>
+    <div class="flights-grid">
+      <div class="flight-card">
+        <div class="flight-num">Flight 1</div>
+        <div class="flight-name">Basement → L1</div>
+        <div class="flight-spec"><span class="spec-dot dot-amber"></span> 30m LED strip</div>
+        <div class="flight-spec"><span class="spec-dot dot-blue"></span> 2× ultrasonic sensor</div>
+        <div class="flight-spec"><span class="spec-dot dot-teal"></span> 1× Kincony B32M</div>
+        <div class="flight-spec"><span class="spec-dot dot-green"></span> 1× Mean Well LRS-350-24</div>
+      </div>
+      <div class="flight-card">
+        <div class="flight-num">Flight 2</div>
+        <div class="flight-name">Basement → L1</div>
+        <div class="flight-spec"><span class="spec-dot dot-amber"></span> 21m LED strip</div>
+        <div class="flight-spec"><span class="spec-dot dot-blue"></span> 2× ultrasonic sensor</div>
+        <div class="flight-spec"><span class="spec-dot dot-teal"></span> 1× Kincony B32M</div>
+        <div class="flight-spec"><span class="spec-dot dot-green"></span> 1× Mean Well LRS-350-24</div>
+      </div>
+      <div class="flight-card">
+        <div class="flight-num">Flight 3</div>
+        <div class="flight-name">L1 → L2</div>
+        <div class="flight-spec"><span class="spec-dot dot-amber"></span> 24m LED strip</div>
+        <div class="flight-spec"><span class="spec-dot dot-blue"></span> 2× ultrasonic sensor</div>
+        <div class="flight-spec"><span class="spec-dot dot-teal"></span> 1× Kincony B32M</div>
+        <div class="flight-spec"><span class="spec-dot dot-green"></span> 1× Mean Well LRS-350-24</div>
+      </div>
+      <div class="flight-card">
+        <div class="flight-num">Flight 4</div>
+        <div class="flight-name">L2 → L3</div>
+        <div class="flight-spec"><span class="spec-dot dot-amber"></span> 21m LED strip</div>
+        <div class="flight-spec"><span class="spec-dot dot-blue"></span> 2× ultrasonic sensor</div>
+        <div class="flight-spec"><span class="spec-dot dot-teal"></span> 1× Kincony B32M</div>
+        <div class="flight-spec"><span class="spec-dot dot-green"></span> 1× Mean Well LRS-350-24</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load summary -->
+  <div class="section">
+    <div class="section-title">Load summary — 9 W/m @ 24V</div>
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-label">Per flight (30 steps worst case)</div>
+        <div class="summary-val">270 <span class="summary-unit">W raw</span></div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">Per flight with 20% headroom</div>
+        <div class="summary-val">324 <span class="summary-unit">W min PSU</span></div>
+      </div>
+      <div class="summary-card highlight">
+        <div class="summary-label">All 4 flights combined</div>
+        <div class="summary-val">1,296 <span class="summary-unit">W total</span></div>
+      </div>
+    </div>
+
+    <div class="psu-options">
+      <div class="psu-card selected">
+        <div class="psu-model">Mean Well LRS-350-24</div>
+        <div class="psu-detail">350W capacity — indoor, enclosed</div>
+        <div class="psu-detail">1 unit per flight × 4 = 4 total</div>
+        <div class="psu-detail">Covers 270W load with 29% headroom</div>
+      </div>
+    </div>
+    <div class="info-box">
+      ℹ️ &nbsp;PSU placement to be confirmed with ID. Per-flight placement (LRS-350-24 × 4) is the working assumption. Current draw per flight: 11.25A raw / 13.5A with headroom.
+    </div>
+  </div>
+
+  <!-- BOM -->
+  <div class="section">
+    <div class="section-title">Bill of materials</div>
+    <div class="bom-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40%">Item</th>
+            <th class="r">Qty</th>
+            <th class="r">Unit price</th>
+            <th class="r">Min total</th>
+            <th class="r">Max total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="section-row"><td colspan="5">Controllers &amp; sensors</td></tr>
+          <tr>
+            <td>
+              <span class="td-name">Kincony B32M</span>
+              <span class="badge badge-done">confirmed</span>
+              <div class="td-sub">32-ch PWM controller, 1 per flight</div>
+            </td>
+            <td class="r">4</td>
+            <td class="r">$200</td>
+            <td class="r">$800</td>
+            <td class="r">$800</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="td-name">Ultrasonic sensor</span>
+              <span class="badge badge-done">confirmed</span>
+              <div class="td-sub">2 per flight — top &amp; bottom detection</div>
+            </td>
+            <td class="r">8</td>
+            <td class="r">$15</td>
+            <td class="r">$120</td>
+            <td class="r">$120</td>
+          </tr>
+
+          <tr class="section-row"><td colspan="5">LED strip</td></tr>
+          <tr>
+            <td>
+              <span class="td-name">24V single-channel LED strip, 9 W/m</span>
+              <span class="badge badge-done">confirmed</span>
+              <div class="td-sub">1m per step × 20–30 steps × 4 flights = 80–120m; sold in 10m rolls</div>
+            </td>
+            <td class="r">8–12 rolls</td>
+            <td class="r">$31</td>
+            <td class="r">$248</td>
+            <td class="r">$372</td>
+          </tr>
+
+          <tr class="section-row"><td colspan="5">Power supply</td></tr>
+          <tr>
+            <td>
+              <span class="td-name">Mean Well LRS-350-24</span>
+              <span class="badge badge-done">confirmed</span>
+              <div class="td-sub">350W / 24V, 1 per flight. 270W load + 20% headroom = 324W required</div>
+            </td>
+            <td class="r">4</td>
+            <td class="r">~$45</td>
+            <td class="r">$180</td>
+            <td class="r">$180</td>
+          </tr>
+
+          <tr class="section-row"><td colspan="5">Cabling</td></tr>
+          <tr>
+            <td>
+              <span class="td-name">Cat5e / Cat6 ethernet cable</span>
+              <span class="badge badge-id">confirm with electrician</span>
+              <div class="td-sub">4 data runs to B32M controllers. Length depends on switch/hub location</div>
+            </td>
+            <td class="r">TBD</td>
+            <td class="r">—</td>
+            <td class="r">—</td>
+            <td class="r">—</td>
+          </tr>
+
+          <tr class="total-row">
+            <td colspan="3">Total (confirmed items, excl. cabling)</td>
+            <td class="r">$1,348</td>
+            <td class="r">$1,472</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Decision log -->
+  <div class="section">
+    <div class="section-title">Decision log</div>
+    <div class="log-list">
+      <div class="log-item done">
+        <div class="log-icon">✓</div>
+        <div>
+          <div class="log-title">LED strip — 24V single channel, 9 W/m <span class="badge badge-done">confirmed</span></div>
+          <div class="log-desc">1m strip per step. 20–30 steps per flight. 8–12 rolls of 10m total.</div>
+        </div>
+      </div>
+      <div class="log-item done">
+        <div class="log-icon">✓</div>
+        <div>
+          <div class="log-title">Controllers — Kincony B32M × 4 <span class="badge badge-done">confirmed</span></div>
+          <div class="log-desc">1 per flight. 32 PWM output channels — sufficient for up to 32 steps per flight. Connected via ethernet.</div>
+        </div>
+      </div>
+      <div class="log-item done">
+        <div class="log-icon">✓</div>
+        <div>
+          <div class="log-title">PSU — Mean Well LRS-350-24 × 4 (per flight) <span class="badge badge-done">confirmed</span></div>
+          <div class="log-desc">350W capacity per unit. Worst-case load 270W + 20% headroom = 324W. Placement to be confirmed with ID.</div>
+        </div>
+      </div>
+      <div class="log-item done">
+        <div class="log-icon">✓</div>
+        <div>
+          <div class="log-title">Sensors — ultrasonic × 8 <span class="badge badge-done">confirmed</span></div>
+          <div class="log-desc">2 per flight, top and bottom. Mount pointing across the stairwell for reliable person detection.</div>
+        </div>
+      </div>
+      <div class="log-item pending">
+        <div class="log-icon">!</div>
+        <div>
+          <div class="log-title">PSU placement <span class="badge badge-id">confirm with ID</span></div>
+          <div class="log-desc">Per-flight placement selected as working assumption. ID to confirm exact location (landing cabinet, riser, etc.).</div>
+        </div>
+      </div>
+      <div class="log-item pending">
+        <div class="log-icon">!</div>
+        <div>
+          <div class="log-title">Ethernet routing <span class="badge badge-id">confirm with ID</span></div>
+          <div class="log-desc">4× B32M controllers each need a data run to the network switch. Confirm hub/switch location and conduit path before walls are closed.</div>
+        </div>
+      </div>
+      <div class="log-item pending">
+        <div class="log-icon">!</div>
+        <div>
+          <div class="log-title">LED strip conduit / trunking <span class="badge badge-id">confirm with ID</span></div>
+          <div class="log-desc">Plan for housing the LED strip on each step nosing(includes 1 set of outdoor stairs). Surface-mounted cable needs a channel or aluminium profile to avoid trip hazard and for a clean finish.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span>Stair Lighting Plan — Rev 1</span>
+    <span>June 2026 · For ID review</span>
+  </div>
+
+</div>

@@ -1,0 +1,222 @@
+.doc-smart-home-plan{
+    --bg: #f4f8ff;
+    --surface: #ffffff;
+    --surface2: #f1f6fd;
+    --border: #dce6f2;
+    --accent: #2563eb;
+    --accent-dark: #1d4ed8;
+    --accent-tint: #eef4ff;
+    --accent2: #0891b2;
+    --accent3: #059669;
+    --accent4: #dc2626;
+    --accent5: #7c3aed;
+    --text: #0f1e33;
+    --muted: #5a6b82;
+    --dimmed: #94a3b8;
+    --mono: ui-monospace, Consolas, monospace;
+  }.doc-smart-home-plan *{ margin: 0; padding: 0; box-sizing: border-box; }.doc-smart-home-plan{ scroll-behavior: smooth; }.doc-smart-home-plan{
+    background: radial-gradient(1100px 700px at 82% -8%, #dceaff 0, transparent 60%) var(--bg);
+    color: var(--text);
+    font: 16px/1.65 "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+  }.doc-smart-home-plan .masthead{
+    border-bottom: 1px solid var(--border);
+    padding: 48px 60px 36px;
+    position: relative;
+    overflow: hidden;
+  }.doc-smart-home-plan .masthead-label{
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--accent-dark);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }.doc-smart-home-plan .masthead-title{
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 10px;
+  }.doc-smart-home-plan .masthead-title span{ color: var(--accent); }.doc-smart-home-plan .masthead-sub{
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+  }.doc-smart-home-plan .masthead-meta{
+    margin-top: 28px;
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }.doc-smart-home-plan .meta-item{ display: flex; flex-direction: column; gap: 3px; }.doc-smart-home-plan .meta-label{ font-size: 9px; letter-spacing: 0.25em; color: var(--muted); text-transform: uppercase; }.doc-smart-home-plan .meta-value{ font-size: 12px; color: var(--accent-dark); font-weight: 600; }.doc-smart-home-plan .body-wrap{
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    min-height: calc(100vh - 200px);
+  }.doc-smart-home-plan .sidebar{
+    border-right: 1px solid var(--border);
+    padding: 36px 0;
+    position: sticky;
+    top: 0;
+    height: fit-content;
+  }.doc-smart-home-plan .nav-section{ margin-bottom: 8px; }.doc-smart-home-plan .nav-section-label{
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding: 12px 24px 6px;
+  }.doc-smart-home-plan .nav-item{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 24px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 11px;
+    border-left: 2px solid transparent;
+    text-decoration: none;
+  }.doc-smart-home-plan .nav-item:hover{ color: var(--text); border-left-color: var(--dimmed); }.doc-smart-home-plan .nav-item.active{ color: var(--accent-dark); border-left-color: var(--accent); font-weight: 600; }.doc-smart-home-plan .nav-dot{
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.4;
+    flex-shrink: 0;
+  }.doc-smart-home-plan .nav-count{
+    margin-left: auto;
+    font-size: 9px;
+    background: var(--accent-tint);
+    color: var(--accent-dark);
+    padding: 1px 6px;
+    border-radius: 10px;
+  }.doc-smart-home-plan .main{
+    padding: 48px 60px;
+  }.doc-smart-home-plan .section{
+    margin-bottom: 64px;
+    scroll-margin-top: 20px;
+  }.doc-smart-home-plan .section-header{
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }.doc-smart-home-plan .section-number{
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    min-width: 24px;
+  }.doc-smart-home-plan .section-title{
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }.doc-smart-home-plan .section-badge{
+    margin-left: auto;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    padding: 3px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }.doc-smart-home-plan .badge-planning{ background: var(--accent-tint); color: var(--accent-dark); border: 1px solid rgba(37,99,235,0.22); }.doc-smart-home-plan .badge-electrical{ background: #ecfeff; color: #0e7490; border: 1px solid #a5e8f2; }.doc-smart-home-plan .badge-ai{ background: #f5f0ff; color: var(--accent5); border: 1px solid #ddd0fb; }.doc-smart-home-plan .badge-network{ background: #ecfeff; color: #0e7490; border: 1px solid #a5e8f2; }.doc-smart-home-plan .badge-safety{ background: #fef2f2; color: var(--accent4); border: 1px solid #fecaca; }.doc-smart-home-plan .badge-office{ background: #ecfdf5; color: var(--accent3); border: 1px solid #bbf7d0; }.doc-smart-home-plan .badge-robotics{ background: #f5f0ff; color: var(--accent5); border: 1px solid #ddd0fb; }.doc-smart-home-plan .badge-electronics{ background: var(--accent-tint); color: var(--accent-dark); border: 1px solid rgba(37,99,235,0.22); }.doc-smart-home-plan .cat-group{
+    margin-bottom: 28px;
+  }.doc-smart-home-plan .cat-label{
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }.doc-smart-home-plan .cat-label::after{
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--dimmed);
+  }.doc-smart-home-plan .device-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 8px;
+  }.doc-smart-home-plan .device-card{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 18px 40px -22px rgba(37,99,235,.18);
+  }.doc-smart-home-plan .device-card::before{
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+  }.doc-smart-home-plan .device-card.c-gold::before{ background: var(--accent); }.doc-smart-home-plan .device-card.c-blue::before{ background: var(--accent2); }.doc-smart-home-plan .device-card.c-green::before{ background: var(--accent3); }.doc-smart-home-plan .device-card.c-red::before{ background: var(--accent4); }.doc-smart-home-plan .device-card.c-purple::before{ background: var(--accent5); }.doc-smart-home-plan .device-card:hover{
+    background: var(--surface2);
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }.doc-smart-home-plan .device-name{
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 600;
+  }.doc-smart-home-plan .device-detail{
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+  }.doc-smart-home-plan .device-tags{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 4px;
+  }.doc-smart-home-plan .tag{
+    font-size: 9px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+  }.doc-smart-home-plan .tag-wifi{ background: var(--accent-tint); color: var(--accent-dark); }.doc-smart-home-plan .tag-zigbee{ background: #ecfeff; color: #0e7490; }.doc-smart-home-plan .tag-zwave{ background: #ecfdf5; color: var(--accent3); }.doc-smart-home-plan .tag-matter{ background: #f5f0ff; color: var(--accent5); }.doc-smart-home-plan .tag-wired{ background: #fef2f2; color: var(--accent4); }.doc-smart-home-plan .tag-poe{ background: var(--accent-tint); color: var(--accent-dark); }.doc-smart-home-plan .tag-ai{ background: #f5f0ff; color: var(--accent5); }.doc-smart-home-plan .tag-local{ background: #ecfdf5; color: var(--accent3); }.doc-smart-home-plan .tag-rs485{ background: #ecfeff; color: #0e7490; }.doc-smart-home-plan .tag-usb{ background: #fef2f2; color: var(--accent4); }.doc-smart-home-plan .tag-hdmi{ background: #fef2f2; color: var(--accent4); }.doc-smart-home-plan .notes-block{
+    background: var(--accent-tint);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+  }.doc-smart-home-plan .notes-block strong{ color: var(--accent-dark); font-weight: 600; }.doc-smart-home-plan .summary-strip{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 28px;
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+    align-items: center;
+    box-shadow: 0 18px 40px -22px rgba(37,99,235,.18);
+  }.doc-smart-home-plan .sum-item{ display: flex; flex-direction: column; gap: 3px; }.doc-smart-home-plan .sum-label{ font-size: 9px; letter-spacing: 0.25em; color: var(--muted); text-transform: uppercase; }.doc-smart-home-plan .sum-val{ font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1; }.doc-smart-home-plan .sum-unit{ font-size: 10px; color: var(--muted); }.doc-smart-home-plan .sum-divider{ width: 1px; background: var(--border); align-self: stretch; }.doc-smart-home-plan .footer{
+    border-top: 1px solid var(--border);
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }.doc-smart-home-plan .footer span{ color: var(--accent-dark); font-weight: 600; }@media (max-width: 768px){.doc-smart-home-plan .body-wrap{ grid-template-columns: 1fr; }.doc-smart-home-plan .sidebar{
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      position: static;
+      padding: 24px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 0;
+    }.doc-smart-home-plan .nav-section{ width: 100%; }.doc-smart-home-plan .main{ padding: 40px 20px; }.doc-smart-home-plan .masthead{ padding: 40px 20px 28px; }.doc-smart-home-plan .footer{ padding: 24px 20px; flex-direction: column; gap: 8px; align-items: flex-start; }.doc-smart-home-plan .masthead-title{ font-size: clamp(28px, 8vw, 32px); }.doc-smart-home-plan .masthead-meta{ gap: 24px; }.doc-smart-home-plan .device-grid{ grid-template-columns: 1fr; }.doc-smart-home-plan .summary-strip{ gap: 24px; }.doc-smart-home-plan .sum-divider{ display: none; }
+  }@media (max-width: 480px){.doc-smart-home-plan .main{ padding: 40px 16px; }.doc-smart-home-plan .masthead{ padding: 36px 16px 24px; }.doc-smart-home-plan .masthead-title{ font-size: clamp(26px, 9vw, 30px); }.doc-smart-home-plan .section-title{ font-size: 22px; }.doc-smart-home-plan .section-header{ flex-wrap: wrap; gap: 8px; }.doc-smart-home-plan .device-grid{ grid-template-columns: 1fr; }.doc-smart-home-plan img{ max-width: 100%; }
+  }.doc-smart-home-plan .section{ animation: fadeUp 0.4s ease both; }@keyframes fadeUp{
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }.doc-smart-home-plan .section:nth-child(2){ animation-delay: 0.05s; }.doc-smart-home-plan .section:nth-child(3){ animation-delay: 0.10s; }.doc-smart-home-plan .section:nth-child(4){ animation-delay: 0.15s; }.doc-smart-home-plan .section:nth-child(5){ animation-delay: 0.20s; }.doc-smart-home-plan .section:nth-child(6){ animation-delay: 0.25s; }.doc-smart-home-plan .section:nth-child(7){ animation-delay: 0.30s; }.doc-smart-home-plan .section:nth-child(8){ animation-delay: 0.35s; }
+

@@ -1,0 +1,445 @@
+<div id="bar"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span> 15 JM · Electrical Review</div>
+    <div class="links">
+      <a href="#summary">Verdict</a>
+      <a href="#tripping">Why it trips</a>
+      <a href="#aircon">Aircon RCCB</a>
+      <a href="#selectivity">Selectivity</a>
+      <a href="#findings">SLD findings</a>
+      <a href="#workmanship">Workmanship</a>
+      <a href="#fix">Remediation</a>
+      <a href="#quotes">Quotes &amp; SLD</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <span class="tag">⚡ Independent Engineering Review · Confidential</span>
+    <h1>The board is wired to <span class="red">keep tripping.</span></h1>
+    <p class="sub">A critical review of the Single Line Diagram <b>(Rev&nbsp;B, 4&nbsp;Nov&nbsp;2025)</b> and on-site workmanship for the detached dwelling at <b>15&nbsp;Jalan&nbsp;Merlimau</b>. The protection scheme has no earth-leakage discrimination, over-loads every 30&nbsp;mA RCCB, and hangs four inverter air-con condensers off a single residual-current device. Nuisance tripping is not a risk here — it is the designed behaviour.</p>
+    <div class="meta">
+      <div>Drawing&nbsp;<b>80-P230032-A1-014…017</b></div>
+      <div>M&amp;E&nbsp;<b>Indoxing Group Pte Ltd</b></div>
+      <div>Architect&nbsp;<b>ACE Architects</b></div>
+      <div>Standard&nbsp;<b>SS 638 : 2018 / BS 7671</b></div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat danger"><div class="n" data-count="7">0</div><div class="l">30&nbsp;mA RCCBs in series strings with no time grading</div></div>
+      <div class="stat danger"><div class="n" data-count="4">0</div><div class="l">Inverter aircon condensers behind one 30&nbsp;mA RCCB</div></div>
+      <div class="stat warn"><div class="n" data-count="21">0</div><div class="l">Final circuits stacked on a single basement RCCB</div></div>
+      <div class="stat warn"><div class="n">0</div><div class="l">Surge Protective Devices (SPD) in the entire design</div></div>
+    </div>
+
+    <div class="scroll-cue"><span class="ch"></span> Scroll for the full breakdown</div>
+  </div>
+</header>
+
+<!-- ===================== PRELIMINARY QUOTE NOTICE ===================== -->
+<section id="prelim-top" style="padding-top:8px">
+  <div class="wrap">
+    <div class="prelim">
+      <span class="ic">⚠️</span>
+      <div>
+        <h3>Preliminary quote — read this first</h3>
+        <p>The contractor quotes attached to this page (<a href="#quotes" style="color:#92400e;font-weight:700">section 08</a>)
+        are <b>preliminary figures priced off the M&amp;E drawings provided</b>, not a final contract sum.
+        <b>The actual amount could be up to ~50% higher</b>: the current plan lacks many power sockets,
+        has almost no LAN (data) cabling, no audio cable runs, and the electrical DBs will need to be
+        enlarged to take the additional circuits. Treat every figure as a floor, not a ceiling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VERDICT ===================== -->
+<section id="summary">
+  <div class="wrap">
+    <span class="tag">01 · Executive Verdict</span>
+    <h2>An installation that protects the paperwork, not the people or the comfort.</h2>
+    <p class="lead">The intake and switchboard hardware is competent — a 150&nbsp;A TPN MCCB (36&nbsp;kA) at the gate pillar, proper PG metering, a tinned-copper busbar and an ELR/ZCT on the main. Below that point the residual-current strategy collapses. <b>Earth-leakage protection has been treated as a box-ticking exercise:</b> drop a 30&nbsp;mA RCCB in front of as many circuits as physically fit on a comb bar, repeat at every DB, and call it "protected".</p>
+    <p class="lead">The consequence is two-fold and unavoidable: <b>(1) constant nuisance tripping</b> from accumulated standing leakage and inverter/EV harmonics, and <b>(2) total loss of discrimination</b> — a single earth fault on one downlight can plunge an entire floor, or the whole house, into darkness because two instantaneous 30&nbsp;mA devices race each other to trip. The site photographs then show the second problem: the design intent, poor as it is, is not even being executed to a safe trade standard.</p>
+  </div>
+</section>
+
+<!-- ===================== WHY IT TRIPS ===================== -->
+<section id="tripping">
+  <div class="wrap">
+    <span class="tag">02 · The Nuisance-Tripping Engine</span>
+    <h2>Too many circuits, one residual-current device.</h2>
+    <p class="lead">Every modern load leaks a little current to earth by design — LED drivers, switch-mode power supplies, TVs, chargers, inverter compressors and instantaneous heaters all have EMC filter capacitors that bleed to the protective conductor. <b>SS&nbsp;638 / BS&nbsp;7671 reg&nbsp;531.3.2</b> says the standing leakage on a circuit should not exceed <b>30% of the RCD rating</b> — i.e. keep below <b>9–10&nbsp;mA</b> on a 30&nbsp;mA device. Now look at <span class="mono">DB-B1</span>: <b>21 power circuits on one 30&nbsp;mA RCCB.</b></p>
+
+    <div class="sim reveal">
+      <div class="gauge">
+        <svg width="220" height="220" viewBox="0 0 220 220">
+          <circle cx="110" cy="110" r="92" fill="none" stroke="#e2e8f0" stroke-width="20"/>
+          <circle id="arc" cx="110" cy="110" r="92" fill="none" stroke="url(#g)" stroke-width="20" stroke-linecap="round"
+            stroke-dasharray="578" stroke-dashoffset="578"/>
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#37d39b"/><stop offset=".55" stop-color="#ffb020"/><stop offset="1" stop-color="#ff4d5e"/>
+          </linearGradient></defs>
+        </svg>
+        <div class="val">
+          <div class="big" id="leak">0</div>
+          <div class="u">mA standing leakage (typical)</div>
+          <div class="st" id="status" style="color:var(--ok)">ACCUMULATING…</div>
+        </div>
+      </div>
+      <div class="ledger">
+        <div class="row"><span>Trip threshold (RCD nominal)</span><span>30 mA</span></div>
+        <div class="row"><span>Good-practice ceiling (30%)</span><span>≈ 9 mA</span></div>
+        <div class="row"><span>Half-trip — random trips begin</span><span>15 mA</span></div>
+        <div class="tot"><span>Estimated total on DB-B1 power RCCB</span><span id="ltot">— mA</span></div>
+        <p style="margin-top:12px;color:var(--muted);font-size:13px">Assuming a conservative ~1.5–2&nbsp;mA standing leakage per loaded final circuit across 21 circuits. RCDs are permitted to trip at <b>half</b> their rating (15&nbsp;mA), so the board sits permanently in the random-trip zone before a single fault even occurs — worse on humid or rainy days when surface leakage climbs.</p>
+      </div>
+    </div>
+    <p class="note">The same pattern repeats on the MSB 1st-storey lighting comb, the MSB power comb, the basement lighting group and both attic groups. Grouping is done by "what fits the comb bar", not by leakage budget.</p>
+  </div>
+</section>
+
+<!-- ===================== AIRCON ===================== -->
+<section id="aircon">
+  <div class="wrap">
+    <span class="tag">03 · The Air-Conditioning Time-Bomb</span>
+    <h2>Four large inverter condensers on a single 30&nbsp;mA RCCB.</h2>
+    <p class="lead">On the MSB, the condensing-unit isolators <span class="mono">TPN-IS02 / IS03 / IS04</span> (plus further <span class="mono">40A&nbsp;TPN&nbsp;ISOLATOR&nbsp;FOR&nbsp;CU</span> ways) are all fed through one <b>63&nbsp;A 4-pole 30&nbsp;mA RCCB</b>. This is the single worst decision on the drawing, for three independent reasons:</p>
+    <div class="findings">
+      <div class="f crit reveal"><div class="ix">🌀</div><div>
+        <h3>Inverter drives inject DC &amp; high-frequency leakage <span class="sev crit">Critical</span></h3>
+        <p>Every inverter/VRF condenser has an active rectifier and EMC filter. They leak smooth DC residual current and HF harmonics straight through the RCD. A <b>Type-AC or Type-A</b> device (as drawn) can be <b>"blinded"</b> by the DC component — it may fail to trip on a real fault — while the HF leakage simultaneously causes <b>nuisance trips</b>. Four units in parallel multiply both effects.</p>
+        <div class="fix"><b>Fix:</b> Each condenser on its own dedicated circuit. Where an RCD is required for the supply, use <b>Type-B</b> (or Type-F) devices rated for VSD leakage — never a shared Type-AC/A 30&nbsp;mA.</div>
+      </div></div>
+      <div class="f crit reveal"><div class="ix">⚡</div><div>
+        <h3>Start-up inrush &amp; combined leakage exceed the 15&nbsp;mA half-trip <span class="sev crit">Critical</span></h3>
+        <p>Compressor soft-start still produces transient earth-leakage spikes through the filter network. Stagger-starting four units behind one 30&nbsp;mA device means coincident spikes routinely cross the 15–30&nbsp;mA window → the RCCB drops <b>all four units at once</b>, every hot afternoon.</p>
+        <div class="fix"><b>Fix:</b> Individual RCBOs per condenser; if group RCD protection is unavoidable, use a <b>time-delayed / selective</b> device and split across two or more RCDs so one trip ≠ no cooling.</div>
+      </div></div>
+      <div class="f high reveal"><div class="ix">🔁</div><div>
+        <h3>One trip = no air-conditioning, anywhere <span class="sev high">High</span></h3>
+        <p>Because the four condensers share a single residual device, the failure of any one outdoor unit's filter, or water ingress in any one isolator, takes the <b>entire</b> air-conditioning system offline — not just the affected zone.</p>
+      </div></div>
+    </div>
+    <figure class="ev reveal" style="margin-top:22px">
+      <img src="/electrical/assets/sld_msb_cu.jpg" alt="MSB extract showing condensing-unit isolators TPN-IS02/03/04 fed from a single 63A 4P 30mA RCCB">
+      <figcaption><b>SLD extract — MSB.</b> Condensing-unit isolators <span class="mono">TPN-IS02 / IS03 / IS04</span> sit on a 40&nbsp;A TPN MCB downstream of a single <b>63&nbsp;A&nbsp;4P&nbsp;RCCB&nbsp;30&nbsp;mA</b>. The EV car-charger feed (<span class="mono">TPN-IS01</span>) is on a 40&nbsp;A 30&nbsp;mA <b>Type-A</b> device — also inadequate for DC fault detection.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== SELECTIVITY ===================== -->
+<section id="selectivity">
+  <div class="wrap">
+    <span class="tag">04 · Loss of Discrimination</span>
+    <h2>Two 30&nbsp;mA RCCBs in series cannot discriminate.</h2>
+    <p class="lead">The MSB feeds each comb bar through a 30&nbsp;mA RCCB; every downstream DB then has <i>its own</i> 30&nbsp;mA RCCB; and many final circuits land behind both. When an earth fault occurs, both devices see the same residual current at the same instant. Neither is time-delayed, so <b>they trip together</b> — the upstream device blacks out everything in its group, not just the faulty circuit. This is a textbook selectivity failure.</p>
+
+    <div class="diagram reveal">
+      <svg viewBox="0 0 900 300" role="img" aria-label="Series RCD discrimination diagram">
+        <!-- bus -->
+        <line x1="40" y1="40" x2="860" y2="40" stroke="#2563eb" stroke-width="3"/>
+        <text x="40" y="28" fill="#475569" font-size="13" font-family="monospace">MSB BUSBAR · 150A TPN MCCB 36kA</text>
+
+        <!-- upstream RCD -->
+        <g>
+          <line x1="180" y1="40" x2="180" y2="90" stroke="#94a3b8" stroke-width="2" class="wire"/>
+          <rect x="140" y="90" width="80" height="46" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+          <text x="180" y="112" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700">63A RCCB</text>
+          <text x="180" y="128" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700">30 mA</text>
+          <line x1="180" y1="136" x2="180" y2="180" stroke="#94a3b8" stroke-width="2"/>
+        </g>
+        <!-- downstream RCD -->
+        <g>
+          <rect x="140" y="180" width="80" height="46" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+          <text x="180" y="202" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700">40A RCCB</text>
+          <text x="180" y="218" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700">30 mA</text>
+          <line x1="180" y1="226" x2="180" y2="262" stroke="#94a3b8" stroke-width="2"/>
+        </g>
+        <!-- final circuits -->
+        <g stroke="#94a3b8" stroke-width="2">
+          <line x1="180" y1="262" x2="120" y2="262"/><line x1="120" y1="262" x2="120" y2="288"/>
+          <line x1="180" y1="262" x2="240" y2="262"/><line x1="240" y1="262" x2="240" y2="288"/>
+        </g>
+        <!-- fault current path (animated) -->
+        <path id="faultpath" d="M120 288 L120 262 L180 262 L180 40" fill="none" stroke="#d97706" stroke-width="3" class="dash"/>
+        <circle cx="120" cy="288" r="9" fill="#dc2626"><animate attributeName="r" values="6;11;6" dur="1.1s" repeatCount="indefinite"/></circle>
+        <text x="135" y="293" fill="#dc2626" font-size="12" font-weight="700">⚡ earth fault on one downlight</text>
+
+        <!-- right side: correct scheme -->
+        <line x1="620" y1="40" x2="620" y2="90" stroke="#059669" stroke-width="2"/>
+        <rect x="580" y="90" width="92" height="46" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+        <text x="626" y="110" text-anchor="middle" fill="#047857" font-size="11.5" font-weight="700">100–300 mA</text>
+        <text x="626" y="126" text-anchor="middle" fill="#047857" font-size="11.5" font-weight="700">S-TYPE (delayed)</text>
+        <line x1="626" y1="136" x2="626" y2="180" stroke="#059669" stroke-width="2"/>
+        <g>
+          <rect x="540" y="180" width="60" height="40" rx="7" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <rect x="650" y="180" width="60" height="40" rx="7" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="570" y="204" text-anchor="middle" fill="#047857" font-size="11" font-weight="700">RCBO</text>
+          <text x="680" y="204" text-anchor="middle" fill="#047857" font-size="11" font-weight="700">RCBO</text>
+          <line x1="626" y1="180" x2="570" y2="180" stroke="#059669" stroke-width="2"/>
+          <line x1="626" y1="180" x2="680" y2="180" stroke="#059669" stroke-width="2"/>
+          <line x1="570" y1="220" x2="570" y2="262" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="680" y1="220" x2="680" y2="262" stroke="#94a3b8" stroke-width="2"/>
+        </g>
+        <text x="540" y="285" fill="#047857" font-size="12">only the faulty circuit trips ✓</text>
+        <text x="620" y="28" fill="#475569" font-size="13" font-family="monospace">CORRECT: graded protection</text>
+
+        <text x="370" y="160" fill="#dc2626" font-size="14" font-weight="800">BOTH TRIP →</text>
+        <text x="360" y="180" fill="#475569" font-size="12">whole group blacks out</text>
+      </svg>
+      <div class="legend">
+        <span><i style="background:#dc2626"></i>Instantaneous 30 mA (as drawn)</span>
+        <span><i style="background:#059669"></i>Selective / RCBO (recommended)</span>
+        <span><i style="background:#d97706"></i>Earth-fault current path</span>
+      </div>
+    </div>
+    <p class="note">The only earth-leakage time grading in the whole design is the main <b>ELR set to 3&nbsp;A at 0.5&nbsp;s</b> — three orders of magnitude above the 30&nbsp;mA RCCBs and intended only as a backup. Between 3&nbsp;A and 30&nbsp;mA there is nothing selective, so every residual fault is a coin-toss over how much of the house goes dark.</p>
+  </div>
+</section>
+
+<!-- ===================== SLD FINDINGS ===================== -->
+<section id="findings">
+  <div class="wrap">
+    <span class="tag">05 · Itemised SLD Findings</span>
+    <h2>Defects in the protection &amp; coordination scheme.</h2>
+    <div class="findings">
+
+      <div class="f crit reveal"><div class="ix">∑</div><div>
+        <h3>Standing-leakage budget grossly exceeded <span class="sev crit">Critical</span></h3>
+        <p>DB-B1: ~9 lighting circuits on one 30&nbsp;mA RCCB and ~21 power circuits on another. MSB combs and attic groups follow suit. No leakage budget appears to have been calculated.</p>
+        <div class="fix"><b>Fix:</b> Re-group to a 9&nbsp;mA / circuit budget — typically 4–6 final circuits per 30&nbsp;mA device, or migrate to per-circuit RCBOs.</div>
+      </div></div>
+
+      <div class="f crit reveal"><div class="ix">⇅</div><div>
+        <h3>No RCD discrimination (30 mA over 30 mA) <span class="sev crit">Critical</span></h3>
+        <p>Series strings of instantaneous 30&nbsp;mA RCCBs (MSB feeder → DB incomer → final) cannot grade. Upstream nuisance trips cascade.</p>
+        <div class="fix"><b>Fix:</b> Make any upstream RCD <b>S-type / time-delayed</b> (≥100&nbsp;ms, 100–300&nbsp;mA), reserving instantaneous 30&nbsp;mA for the final circuit only.</div>
+      </div></div>
+
+      <div class="f high reveal"><div class="ix">🔌</div><div>
+        <h3>EV car charger on a plain Type-A 30 mA RCCB <span class="sev high">High</span></h3>
+        <p>The 1st-storey charger (32&nbsp;A TPN MCB + 40&nbsp;A 30&nbsp;mA Type-A, 4×6&nbsp;mm²) lacks dedicated 6&nbsp;mA DC fault detection. Per BS&nbsp;7671 §722 / IEC&nbsp;62955 an EV point needs <b>RDC-DD</b> or a Type-B RCD unless the charger has integral 6&nbsp;mA DC protection (must be stated).</p>
+        <div class="fix"><b>Fix:</b> Dedicated circuit with Type-B RCD or charger-integrated RDC-DD; confirm continuous-load cable derating for 32&nbsp;A.</div>
+      </div></div>
+
+      <div class="f high reveal"><div class="ix">♨</div><div>
+        <h3>Instantaneous water heaters share sockets' RCCB <span class="sev high">High</span></h3>
+        <p>Attic DB-3: two water heaters (20&nbsp;A DP isolators) sit on the same 30&nbsp;mA RCCB as the SSO ring. Heater element leakage is significant and rises with scale/age → trips that also kill the sockets.</p>
+        <div class="fix"><b>Fix:</b> One RCBO per water heater; keep heaters off shared socket groups.</div>
+      </div></div>
+
+      <div class="f high reveal"><div class="ix">🅑</div><div>
+        <h3>Type-B MCBs on motor / inrush loads <span class="sev high">High</span></h3>
+        <p>All MCBs are Type-B (3–5×I<sub>n</sub> magnetic trip). Aircon, pool pump and transformer/LED-driver inrush will nuisance-trip Type-B. Motor and high-inrush circuits should be Type-C.</p>
+        <div class="fix"><b>Fix:</b> Re-specify Type-C for condenser, pump and high-inrush circuits.</div>
+      </div></div>
+
+      <div class="f high reveal"><div class="ix">🛡️</div><div>
+        <h3>No Surge Protective Device (SPD) anywhere <span class="sev high">High</span></h3>
+        <p>A high-value smart home (KNX/Yeelight, AV rack, EV, inverter aircon) with extensive electronics and a long incoming run has <b>no SPD</b> on the SLD. SS&nbsp;638 / BS&nbsp;7671 §443 requires a transient-overvoltage risk assessment; for this load profile a Type&nbsp;1+2 SPD at the MSB is effectively mandatory.</p>
+        <div class="fix"><b>Fix:</b> Add coordinated Type&nbsp;1+2 SPD at the MSB and Type&nbsp;2/3 at sub-DBs feeding sensitive electronics.</div>
+      </div></div>
+
+      <div class="f med reveal"><div class="ix">⚖️</div><div>
+        <h3>Aggressive diversity on 40 A sub-mains &amp; RCCB bottleneck <span class="sev med">Medium</span></h3>
+        <p>40&nbsp;A TPN sub-mains feed 100&nbsp;A comb bars carrying 9× or 21× final MCBs; the 40&nbsp;A 4-pole RCCB is the thermal bottleneck. With EV + aircon + heaters running, the diversity assumption is optimistic and risks overload tripping of the RCCB/feeder itself.</p>
+        <div class="fix"><b>Fix:</b> Verify maximum-demand calculation against connected load; uprate feeders/RCCB or split load.</div>
+      </div></div>
+
+      <div class="f med reveal"><div class="ix">📉</div><div>
+        <h3>Fault-level coordination undocumented (36 kA vs 10 kA) <span class="sev med">Medium</span></h3>
+        <p>Intake is 36&nbsp;kA but distribution MCBs are 10&nbsp;kA. No prospective-short-circuit-current (PSCC) figures or back-up/cascade coordination are shown to prove the 10&nbsp;kA devices are protected.</p>
+        <div class="fix"><b>Fix:</b> Provide PSCC at each DB and documented energy-let-through / cascade tables.</div>
+      </div></div>
+
+      <div class="f high reveal"><div class="ix">🚶</div><div>
+        <h3>Tripped circuit in the basement cannot be reset in the basement <span class="sev high">High</span></h3>
+        <p>The basement is split into two zones either side of the lift/stair core — the <b>family-entertainment / wine-cellar</b> side and the <b>golf-simulator / helper's-room / laundry</b> side. There is no distribution board reachable within the golf-simulator zone: when a circuit there trips, the occupant must <b>climb back up to Level&nbsp;1 and cross to the opposite side of the house</b> to find the board and reset it. With a leakage-prone scheme that trips often (see above), this is a daily-use and safety problem — anyone left in a dark, sunken basement room must navigate stairs to restore power.</p>
+        <div class="fix"><b>Fix:</b> Place an accessible sub-DB (or at minimum the controlling RCD/isolator) <b>inside each basement zone</b> so each section can be isolated and reset locally, per SS&nbsp;638 requirements for accessible means of switching and isolation. Add emergency/maintained lighting on the escape route.</div>
+      </div></div>
+
+      <div class="f high reveal"><div class="ix">🧺</div><div>
+        <h3>Laundry load concentration — multiple machines on the basement feed <span class="sev high">High</span></h3>
+        <p>The basement laundry packs <b>several high-demand appliances</b> (washers + heat-pump/condenser dryers, and likely a steam/ironing point) into one room. Each combines a large resistive/motor load with significant standing earth leakage (heating elements, EMC filters), so the laundry alone can dominate the demand and the leakage budget on its RCCB — driving both <b>overload</b> on the shared feeder and <b>nuisance RCD trips</b> for the whole golf-simulator zone.</p>
+        <div class="fix"><b>Fix:</b> Give the laundry its own sub-circuit group with <b>one RCBO per machine</b>; size the feeder against the real connected load (not optimistic diversity) and keep the laundry off shared socket/lighting groups for the rest of the zone.</div>
+      </div></div>
+
+    </div>
+
+    <div class="two">
+      <figure class="ev reveal">
+        <img src="/electrical/assets/sld_dbb1_power.jpg" alt="DB-B1 power circuits all grouped under a single 30mA RCCB">
+        <figcaption><b>DB-B1 (basement).</b> ~21 power circuits (<span class="mono">L1P1…L3P7</span>) on one 100&nbsp;A comb bar behind a single <b>40&nbsp;A 4P 30&nbsp;mA RCCB</b>.</figcaption>
+      </figure>
+      <figure class="ev reveal">
+        <img src="/electrical/assets/sld_main_incomer.jpg" alt="MSB main intake: 150A TPN MCCB, PG metering, ZCT and ELR set 3A 0.5s">
+        <figcaption><b>MSB intake.</b> 150&nbsp;A TPN MCCB (36&nbsp;kA), PG metering CTs, and the lone earth-leakage time grading: <b>ELR set 3&nbsp;A at 0.5&nbsp;s</b>.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WORKMANSHIP ===================== -->
+<section id="workmanship">
+  <div class="wrap">
+    <span class="tag">06 · On-Site Workmanship</span>
+    <h2>The execution is worse than the drawing.</h2>
+    <p class="lead">A flawed design can be corrected on paper. The site photographs show defects that are <b>immediate safety hazards</b> — non-standard conductors, a terminal screw driven into copper, a conductor terminated on a single surviving strand, and live wiring left exposed and dangling. These are not snags; they are grounds to fail the installation.</p>
+
+    <div class="gallery">
+      <figure class="card" data-full="/electrical/assets/wm_single_strand.jpg" data-cap="Improper termination — a multi-strand conductor terminated on a single surviving strand. ~90% of the copper is cut away, leaving a connection that will overheat and arc.">
+        <div class="ph">
+          <img src="/electrical/assets/wm_single_strand.jpg" alt="Conductor terminated on a single strand" onerror="this.style.display='none';this.parentNode.querySelector('.miss').style.display='grid'">
+          <div class="pin" style="left:46%;top:54%">!</div>
+          <div class="miss" style="display:none">📷 Photo pending<br><span style="font-size:11px">add <span class="kbd">single_strand.jpg</span> to /defect_photos</span></div>
+        </div>
+        <div class="cap"><div class="ttl"><span class="badge">Hazard</span> Single-strand termination</div>
+          <div class="d">One strand left instead of the full conductor — drastically reduced contact area → hot joint, arcing, fire risk.</div></div>
+      </figure>
+
+      <figure class="card" data-full="/electrical/assets/wm_bollard_dangling.jpg" data-cap="External step/bollard light wired with no waterproof (IP-rated) junction box — the connection and live conductors are left open on the granite, exposed to rain and pooling water.">
+        <div class="ph">
+          <img src="/electrical/assets/wm_bollard_dangling.jpg" alt="Outdoor light connection with no waterproof junction box" onerror="this.style.display='none';this.parentNode.querySelector('.miss').style.display='grid'">
+          <div class="pin" style="left:52%;top:60%">!</div>
+          <div class="miss" style="display:none">📷 Photo pending<br><span style="font-size:11px">add <span class="kbd">bollard_dangling.jpg</span> to /defect_photos</span></div>
+        </div>
+        <div class="cap"><div class="ttl"><span class="badge">Hazard</span> Waterproof junction not used</div>
+          <div class="d">Outdoor light connection made off with <b>no waterproof (IP-rated) junction box</b> — live conductors and an unsealed connector left open to rain and water ingress.</div></div>
+      </figure>
+
+      <figure class="card" data-full="/electrical/assets/wm_ceiling_gap.jpg" data-cap="Red conductors left exposed/pinched in a ceiling bulkhead shadow-gap — cables routed through a finishing joint with no containment.">
+        <div class="ph">
+          <img src="/electrical/assets/wm_ceiling_gap.jpg" alt="Exposed red wires in ceiling gap" onerror="this.style.display='none';this.parentNode.querySelector('.miss').style.display='grid'">
+          <div class="pin" style="left:50%;top:40%">!</div>
+          <div class="miss" style="display:none">📷 Photo pending<br><span style="font-size:11px">add <span class="kbd">ceiling_gap.jpg</span> to /defect_photos</span></div>
+        </div>
+        <div class="cap"><div class="ttl"><span class="badge">Hazard</span> Wiring in ceiling shadow-gap</div>
+          <div class="d">Live conductors exposed in a bulkhead reveal — no containment, pinch &amp; damage risk at the finishing joint.</div></div>
+      </figure>
+
+      <figure class="card" data-full="/electrical/assets/wm_bticino_socket.jpg" data-cap="Socket outlet box: mixed non-standard conductors (grey singles spliced to coloured cores), a hand-taped red crimp joint, and a back-box hacked into the wall. Inconsistent, non-compliant terminations.">
+        <div class="ph">
+          <img src="/electrical/assets/wm_bticino_socket.jpg" alt="Non-standard mixed conductors at socket box">
+          <div class="pin" style="left:62%;top:62%">!</div>
+        </div>
+        <div class="cap"><div class="ttl"><span class="badge">Defect</span> Non-standard conductors</div>
+          <div class="d">Grey single-insulated cores spliced to coloured conductors via a taped crimp — mismatched, non-standard wiring at the accessory.</div></div>
+      </figure>
+
+      <figure class="card" data-full="/electrical/assets/wm_yeelight_switch.jpg" data-cap="Smart switch module fed from a cramped, over-stuffed back box hacked oversize into the wall; conductors strained against the module with no slack management.">
+        <div class="ph">
+          <img src="/electrical/assets/wm_yeelight_switch.jpg" alt="Smart switch in over-stuffed back box">
+          <div class="pin" style="left:40%;top:38%">!</div>
+        </div>
+        <div class="cap"><div class="ttl"><span class="badge">Defect</span> Strained smart-switch wiring</div>
+          <div class="d">Live-module switch in an over-cut, congested box; strained terminations and questionable neutral handling for a no-neutral fitting.</div></div>
+      </figure>
+
+      <figure class="card" data-full="/electrical/assets/wm_outdoor_jbox.jpg" data-cap="External junction box with unsleeved conductors and loose connector — exposed to weather; IP rating and gland discipline not maintained.">
+        <div class="ph">
+          <img src="/electrical/assets/wm_outdoor_jbox.jpg" alt="Outdoor junction box poor termination">
+          <div class="pin" style="left:48%;top:34%">!</div>
+        </div>
+        <div class="cap"><div class="ttl"><span class="badge">Defect</span> Outdoor junction box</div>
+          <div class="d">External enclosure with loose/unglanded conductors — weather ingress and termination integrity not assured.</div></div>
+      </figure>
+    </div>
+    <p class="note">Click any image to enlarge. The first three slots auto-populate the moment their JPGs are dropped into <span class="kbd">/defect_photos</span>.</p>
+  </div>
+</section>
+
+<!-- ===================== REMEDIATION ===================== -->
+<section id="fix">
+  <div class="wrap">
+    <span class="tag">07 · Recommended Remediation</span>
+    <h2>What has to change before energising.</h2>
+    <table>
+      <thead><tr><th style="width:90px">Priority</th><th>Action</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pri p1">P1 — Now</span></td><td>Split the four aircon condensers onto individual circuits with Type-B (or Type-F) RCD protection; remove them from the shared 63&nbsp;A 30&nbsp;mA RCCB.</td><td>Stops daily mass-tripping and removes the DC-blinding safety risk.</td></tr>
+        <tr><td><span class="pri p1">P1 — Now</span></td><td>Make every upstream RCD <b>S-type / time-delayed</b>; reserve instantaneous 30&nbsp;mA for final circuits only (ideally per-circuit RCBOs).</td><td>Restores discrimination — one fault trips one circuit, not a floor.</td></tr>
+        <tr><td><span class="pri p1">P1 — Now</span></td><td>Rectify all workmanship hazards: re-terminate the single-strand joint, make off and enclose the dangling outdoor light, contain the exposed ceiling-gap conductors, replace non-standard splices.</td><td>Immediate shock / arc / fire hazards.</td></tr>
+        <tr><td><span class="pri p2">P2 — Design</span></td><td>Re-group final circuits to a ≤9&nbsp;mA standing-leakage budget per RCD (≈4–6 circuits each).</td><td>Eliminates accumulated-leakage nuisance trips.</td></tr>
+        <tr><td><span class="pri p2">P2 — Design</span></td><td>Add coordinated Type&nbsp;1+2 SPD at MSB; Type&nbsp;2/3 at electronics DBs.</td><td>Protects AV / smart-home / EV electronics; code requirement.</td></tr>
+        <tr><td><span class="pri p2">P2 — Design</span></td><td>EV charger: dedicated Type-B RCD or integral 6&nbsp;mA RDC-DD; confirm continuous-load derating.</td><td>EV-specific DC fault protection compliance.</td></tr>
+        <tr><td><span class="pri p2">P2 — Design</span></td><td>Re-specify Type-C MCBs for condenser, pump and high-inrush circuits; one RCBO per water heater.</td><td>Stops inrush and heater-leakage tripping.</td></tr>
+        <tr><td><span class="pri p3">P3 — Verify</span></td><td>Provide maximum-demand &amp; diversity calc, PSCC at each DB, and cascade/back-up coordination tables (36 kA → 10 kA).</td><td>Proves feeders, RCCBs and 10&nbsp;kA devices are adequate.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================== QUOTES & LATEST SLD ===================== -->
+<section id="quotes">
+  <div class="wrap">
+    <span class="tag">08 · Contractor Quotes &amp; Latest SLD</span>
+    <h2>Preliminary electrical quotes &amp; the shop-drawing SLD.</h2>
+    <p class="lead">Two contractor quotations have been received for the electrical works, together with
+    the latest shop-drawing Single Line Diagram (4 sheets: MSB&nbsp;150&nbsp;A, DB-B basement, DB-2 second
+    storey, DB-3 attic, dated 02&nbsp;Jul&nbsp;2026). The quotes are summarised below and transcribed
+    line by line on the <a href="/electrical-costing" style="font-weight:700">Preliminary Costing page</a>
+    — the contractor's identity is withheld throughout.</p>
+
+    <table>
+      <thead><tr><th>Quotation</th><th>Scope (headline items)</th><th style="width:170px">Amount</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>Electrical installation works</b><br><span style="color:var(--muted);font-size:12.5px">dated 02 Jul 2026</span></td>
+          <td>236 lighting points · light-fitting &amp; LED-strip installation · ~144 socket outlets (13/15&nbsp;A) · isolators incl. pool pump · <b>only 5 data points</b> · custom 150&nbsp;A MSB + 3 sub-DBs · hacking &amp; concealment · earth bonding · SLD/as-built submission</td>
+          <td><b>$75,660.00</b> ex-GST<br>$82,469.40 inc-GST</td>
+        </tr>
+        <tr>
+          <td><b>Dismantling &amp; temporary supply</b><br><span style="color:var(--muted);font-size:12.5px">dated 12 May 2026</span></td>
+          <td>Dismantle, label &amp; store existing fittings / sockets / data points on 4 levels · temporary DB and construction lighting per floor</td>
+          <td><b>$9,000.00</b> ex-GST<br>$9,810.00 inc-GST</td>
+        </tr>
+        <tr class="qt-tot">
+          <td colspan="2">Combined quoted works (both quotations)</td>
+          <td><b>$84,660.00</b> ex-GST<br><b>$92,279.40</b> inc-GST</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="pdf-row">
+      <a href="/electrical-costing">🧾 Full line-by-line costing — both quotations →</a>
+      <a href="/electrical/sld-shop-drawing-2026-07-02.pdf" target="_blank" rel="noopener noreferrer">📐 SLD shop drawing — MSB · DB-B · DB-2 · DB-3 (02 Jul 2026)</a>
+    </div>
+
+    <h2 style="margin-top:42px">Why the final number will be higher.</h2>
+    <p class="lead">The quotes faithfully price what is on the M&amp;E drawings — but the drawings are
+    incomplete for how this house will actually be used. Four known gaps will add scope (and cost)
+    as the design firms up:</p>
+    <div class="gaps">
+      <div class="gap"><h4>🔌 Not enough power sockets</h4><p>The drawn socket count is low for a house of this size and use. Expect a substantially higher final count once furniture, appliance and AV layouts are fixed — each added twin socket is wiring, conduit and DB way.</p></div>
+      <div class="gap"><h4>🌐 Almost no LAN cabling</h4><p>Only <b>5 data points</b> are quoted — against a smart home that needs dozens of drops (12 WiFi APs, 16 cameras, door access, intercom, LPR, AV and work-from-home points per the UniFi proposal). The structured-cabling scope is essentially still to be added.</p></div>
+      <div class="gap"><h4>🔊 No audio cabling</h4><p>No speaker / audio cable runs appear anywhere in the quote. Multi-room audio, home-theatre and outdoor speakers all need first-fix cabling before ceilings close.</p></div>
+      <div class="gap"><h4>⚡ DBs must be enlarged</h4><p>The quoted DBs are sized to the drawn circuits. The remediation in this review (per-circuit RCBOs, split RCD groups, SPDs) plus the added sockets/LAN/audio circuits mean <b>every board needs more ways</b> — larger enclosures and more protective devices than quoted.</p></div>
+    </div>
+
+    <div class="prelim" style="margin-top:26px">
+      <span class="ic">⚠️</span>
+      <div>
+        <h3>Preliminary quote — repeated for emphasis</h3>
+        <p>These are <b>preliminary quotations based on the M&amp;E drawings provided</b>. Because the plan
+        is missing many sockets, LAN cabling and audio cabling, and the electrical DBs will need to be
+        enlarged, <b>the actual amount could be up to ~50% more</b> than the figures above. Budget
+        accordingly and re-quote once the final point layout, structured-cabling and audio scopes are issued.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="big">15 Jalan Merlimau — Electrical SLD &amp; Workmanship Review</div>
+    <div>Reviewed against SS&nbsp;638&nbsp;:&nbsp;2018 and BS&nbsp;7671 best practice · SLD Rev&nbsp;B dated 4&nbsp;Nov&nbsp;2025 · Drawings 80-P230032-A1-014…017 (Indoxing Group Pte Ltd).</div>
+    <p class="disc">This document is an independent technical opinion prepared for the client's information. Ratings, circuit counts and settings are read from the issued Rev&nbsp;B drawings and site photographs; figures marked "typical/estimated" are illustrative engineering assumptions and must be confirmed by measurement and by the responsible Licensed Electrical Worker before any remedial works or energisation. All earth-leakage figures are indicative of behaviour, not test results. The attached quotations are <b>preliminary, priced off the M&amp;E drawings provided</b> — the final amount could be up to ~50% higher once the missing sockets, LAN and audio cabling are added and the DBs are enlarged.</p>
+  </div>
+</footer>
+
+<!-- lightbox -->
+<div class="lb" id="lb"><span class="x" id="lbx">&times;</span><img id="lbi" src="" alt=""><div class="cp" id="lbc"></div></div>

@@ -1,0 +1,177 @@
+/* ============================================================
+   15 Jalan Merlimau — Project Document Hub
+   Global design tokens + hub homepage + shared chrome.
+   Ported from the original static site, restructured for Next.js.
+   Per-document styles live in each doc's scoped stylesheet.
+   ============================================================ */
+
+:root {
+  --bg: #f4f8ff;
+  --panel: #ffffff;
+  --panel2: #f1f6fd;
+  --line: #dce6f2;
+  --ink: #0f1e33;
+  --muted: #5a6b82;
+  --accent: #2563eb;
+  --accent2: #1d4ed8;
+  --ok: #059669;
+  --warn: #b45309;
+  --danger: #dc2626;
+  --gold: #b8860b;
+  --shadow: 0 18px 40px -22px rgba(37, 99, 235, 0.28);
+  --r: 18px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: #334155;
+  background:
+    radial-gradient(1100px 700px at 82% -8%, #dceaff 0, transparent 60%),
+    radial-gradient(900px 640px at -8% 8%, #e7eeff 0, transparent 55%),
+    var(--bg);
+  font: 16px/1.65 "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; }
+h1, h2, h3 { line-height: 1.15; margin: 0; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+/* ---- top bar (added for Next.js multi-page nav) ---- */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  backdrop-filter: blur(10px);
+  background: rgba(244, 248, 255, 0.82);
+  border-bottom: 1px solid var(--line);
+}
+.topbar .row { display: flex; align-items: center; gap: 16px; height: 56px; }
+.topbar .home { font-weight: 800; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+.topbar .home .b { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); }
+.topbar nav { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+.topbar nav a { color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none; padding: 7px 12px; border-radius: 9px; }
+.topbar nav a:hover { color: var(--ink); background: var(--panel); }
+
+/* ---- header / hero ---- */
+header.hero { position: relative; padding: 72px 0 30px; overflow: hidden; }
+.grid-bg {
+  position: absolute; inset: 0; opacity: 0.55;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(820px 440px at 60% 10%, #000 0, transparent 75%);
+}
+.tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent2); background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.22); padding: 6px 13px; border-radius: 100px;
+}
+header.hero h1 { font-size: clamp(32px, 6vw, 58px); margin: 0.3em 0 0.15em; position: relative; }
+header.hero .sub { font-size: clamp(16px, 2.2vw, 20px); color: #475569; max-width: 680px; margin: 0; position: relative; }
+header.hero .meta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 22px; font-size: 13.5px; color: var(--muted); position: relative; }
+header.hero .meta b { color: var(--ink); font-weight: 700; }
+
+main { padding: 24px 0 80px; }
+
+/* ---- doc groups ---- */
+.group { margin-top: 42px; }
+.group .gh { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.group .gh h2 { font-size: clamp(18px, 2.6vw, 24px); }
+.group .gh .ln { flex: 1; height: 1px; background: var(--line); }
+.group .gh .ct { font-size: 12px; color: var(--muted); font-weight: 700; letter-spacing: 0.06em; }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 880px) { .grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+
+.card {
+  display: flex; flex-direction: column; background: var(--panel);
+  border: 1px solid var(--line); border-top: 4px solid var(--accent);
+  border-radius: var(--r); padding: 22px 22px 18px; text-decoration: none; color: inherit;
+  box-shadow: 0 1px 2px rgba(15, 30, 51, 0.04);
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s, border-color 0.3s;
+  min-height: 182px;
+}
+.card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: rgba(37, 99, 235, 0.5); }
+.card.rev { border-top-color: var(--accent); }
+.card.acmv { border-top-color: #e11d48; }
+.card.light { border-top-color: #0891b2; }
+.card.parcel { border-top-color: var(--ok); }
+.card.spec { border-top-color: var(--gold); }
+.card.scope { border-top-color: #7c3aed; }
+.card.curtain { border-top-color: #ea580c; }
+.card.door { border-top-color: #4f46e5; }
+.card.bom { border-top-color: #0d9488; }
+.card.pool { border-top-color: #06b6d4; }
+.card.robot { border-top-color: #7c3aed; }
+.card.wire { border-top-color: #0e7490; }
+.card.ha { border-top-color: #0284c7; }
+.card.master { border-top-color: #b8860b; }
+.card .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.card .ic {
+  width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font-size: 23px;
+  background: rgba(37, 99, 235, 0.09); border: 1px solid rgba(37, 99, 235, 0.18);
+}
+.card.acmv .ic { background: rgba(225, 29, 72, 0.09); border-color: rgba(225, 29, 72, 0.18); }
+.card.light .ic { background: rgba(8, 145, 178, 0.09); border-color: rgba(8, 145, 178, 0.18); }
+.card.parcel .ic { background: rgba(5, 150, 105, 0.09); border-color: rgba(5, 150, 105, 0.18); }
+.card.spec .ic { background: rgba(184, 134, 11, 0.1); border-color: rgba(184, 134, 11, 0.2); }
+.card.scope .ic { background: rgba(124, 58, 237, 0.09); border-color: rgba(124, 58, 237, 0.18); }
+.card.curtain .ic { background: rgba(234, 88, 12, 0.09); border-color: rgba(234, 88, 12, 0.18); }
+.card.door .ic { background: rgba(79, 70, 229, 0.09); border-color: rgba(79, 70, 229, 0.18); }
+.card.bom .ic { background: rgba(13, 148, 136, 0.09); border-color: rgba(13, 148, 136, 0.18); }
+.card.pool .ic { background: rgba(6, 182, 212, 0.09); border-color: rgba(6, 182, 212, 0.18); }
+.card.robot .ic { background: rgba(124, 58, 237, 0.1); border-color: rgba(124, 58, 237, 0.2); }
+.card.wire .ic { background: rgba(14, 116, 144, 0.09); border-color: rgba(14, 116, 144, 0.18); }
+.card.ha .ic { background: rgba(2, 132, 199, 0.09); border-color: rgba(2, 132, 199, 0.18); }
+.card.master .ic { background: rgba(184, 134, 11, 0.1); border-color: rgba(184, 134, 11, 0.2); }
+.card .pill {
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 4px 9px; border-radius: 6px; background: var(--panel2); color: var(--muted); border: 1px solid var(--line);
+}
+.card h3 { font-size: 18px; margin: 0 0 6px; }
+.card p { font-size: 13.5px; color: var(--muted); margin: 0; line-height: 1.55; }
+.card .go { margin-top: auto; padding-top: 14px; font-size: 13.5px; font-weight: 700; color: var(--accent2); display: inline-flex; align-items: center; gap: 7px; }
+.card .go .ar { transition: transform 0.3s; }
+.card:hover .go .ar { transform: translateX(5px); }
+
+/* ---- scroll reveal ---- */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---- footer ---- */
+footer.site { border-top: 1px solid var(--line); padding: 30px 0 60px; color: var(--muted); font-size: 13px; }
+footer.site b { color: var(--ink); }
+footer.site .live { display: inline-flex; align-items: center; gap: 7px; margin-top: 8px; }
+footer.site .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+
+@media (max-width: 768px) {
+  header.hero { padding: 52px 0 20px; }
+  main { padding: 12px 0 56px; }
+  .group { margin-top: 34px; }
+}
+
+/* Mobile: stack the title above a horizontally-scrollable nav strip so the
+   links no longer wrap into and overlap the title. */
+@media (max-width: 640px) {
+  .topbar .row { flex-wrap: wrap; height: auto; gap: 6px; padding-top: 8px; padding-bottom: 8px; }
+  .topbar .home { width: 100%; }
+  .topbar nav {
+    margin-left: 0; width: 100%;
+    flex-wrap: nowrap; overflow-x: auto;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .topbar nav::-webkit-scrollbar { display: none; }
+  .topbar nav a { white-space: nowrap; padding: 6px 11px; }
+}
+
+/* ---- shared "back to hub" link used on doc pages ---- */
+.docbar { background: var(--panel); border-bottom: 1px solid var(--line); }
+.docbar .row { display: flex; align-items: center; gap: 14px; height: 52px; }
+.docbar a.back { color: var(--accent2); text-decoration: none; font-weight: 700; font-size: 14px; display: inline-flex; gap: 7px; align-items: center; }
+.docbar a.back:hover { text-decoration: underline; }
+.docbar .crumb { color: var(--muted); font-size: 13px; }

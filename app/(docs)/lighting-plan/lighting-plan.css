@@ -1,0 +1,134 @@
+.doc-lighting-plan{
+  --bg:#f5f7fd; --surface:#ffffff; --surface2:#f1f4fd;
+  --border:#dde3f2; --border2:#c6cfe6;
+  --text:#101a33; --text2:#56607e; --text3:#9099b4;
+  --accent:#4338ca; --accent2:#6366f1; --accent-bg:#eef0ff; --accent-bd:#c7cbf7;
+  --gold:#b45309; --gold-bg:#fffbeb; --gold-bd:#fde68a;
+  --ok:#059669; --ok-bg:#ecfdf5; --ok-bd:#bbf7d0;
+}
+.doc-lighting-plan *{ box-sizing:border-box; margin:0; padding:0; }
+.doc-lighting-plan{
+  font-family:"Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  background:
+    radial-gradient(1100px 480px at 82% -10%, rgba(99,102,241,.08), transparent 60%),
+    var(--bg);
+  color:var(--text); font-size:16px; line-height:1.65; padding:0 0 60px;
+}
+.doc-lighting-plan .page{ max-width:960px; margin:0 auto; padding:0 24px; }
+
+/* Hero */
+.doc-lighting-plan .hero{
+  background:linear-gradient(135deg,#1e1b4b 0%,#101a33 60%,#0b1226 100%);
+  color:#eef0ff; border-radius:0 0 24px 24px; padding:54px 0 44px; margin-bottom:38px; position:relative; overflow:hidden;
+}
+.doc-lighting-plan .hero::after{
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(420px 220px at 88% 12%, rgba(99,102,241,.4), transparent 65%);
+  pointer-events:none;
+}
+.doc-lighting-plan .hero .page{ position:relative; z-index:1; }
+.doc-lighting-plan .eyebrow{ font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:#a5b4fc; margin-bottom:14px; }
+.doc-lighting-plan .hero h1{ font-size:37px; line-height:1.12; font-weight:700; letter-spacing:-.02em; margin-bottom:14px; }
+.doc-lighting-plan .hero .tagline{ font-size:16px; color:#c3c8ee; max-width:660px; }
+.doc-lighting-plan .hero-meta{ display:flex; flex-wrap:wrap; gap:10px 12px; margin-top:24px; }
+.doc-lighting-plan .chip{ font-size:12px; font-weight:600; color:#d6daf7; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16); border-radius:99px; padding:6px 13px; }
+.doc-lighting-plan .chip.fee{ background:rgba(99,102,241,.22); border-color:rgba(165,180,252,.5); color:#fff; font-weight:700; }
+
+/* Sections */
+.doc-lighting-plan section{ margin-bottom:44px; }
+.doc-lighting-plan .kicker{ font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--accent2); margin-bottom:8px; }
+.doc-lighting-plan h2{ font-size:25px; font-weight:700; letter-spacing:-.02em; margin-bottom:10px; }
+.doc-lighting-plan .lead{ font-size:15.5px; color:var(--text2); max-width:770px; margin-bottom:22px; }
+.doc-lighting-plan p{ color:var(--text2); margin-bottom:12px; }
+.doc-lighting-plan p b{ color:var(--text); }
+
+/* Stats */
+.doc-lighting-plan .stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.doc-lighting-plan .stat{ background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px 20px; border-top:3px solid var(--accent2); }
+.doc-lighting-plan .stat .v{ font-size:28px; font-weight:700; letter-spacing:-.02em; }
+.doc-lighting-plan .stat .u{ font-size:13px; color:var(--text3); font-weight:500; margin-top:3px; }
+
+/* Cards */
+.doc-lighting-plan .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.doc-lighting-plan .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.doc-lighting-plan .card{ background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px 22px; }
+.doc-lighting-plan .card h3{ font-size:16px; font-weight:700; margin-bottom:7px; }
+.doc-lighting-plan .card p{ font-size:13.5px; margin-bottom:0; }
+.doc-lighting-plan .card .num-tag{ display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:9px; font-weight:700; font-size:14px; background:var(--accent-bg); color:var(--accent); border:1px solid var(--accent-bd); margin-bottom:12px; }
+
+/* Stage list (WBS) */
+.doc-lighting-plan .stages{ display:flex; flex-direction:column; gap:0; }
+.doc-lighting-plan .stage{ display:grid; grid-template-columns:46px 1fr; gap:18px; padding-bottom:22px; position:relative; }
+.doc-lighting-plan .stage:not(:last-child)::before{ content:""; position:absolute; left:22px; top:40px; bottom:0; width:2px; background:var(--border2); }
+.doc-lighting-plan .stage .sn{ width:46px; height:46px; border-radius:50%; background:var(--surface); border:2px solid var(--accent2); color:var(--accent); font-weight:700; display:flex; align-items:center; justify-content:center; z-index:1; }
+.doc-lighting-plan .stage .sbody{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:15px 18px; }
+.doc-lighting-plan .stage .st{ font-weight:700; font-size:15px; margin-bottom:4px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.doc-lighting-plan .stage .sd{ font-size:13.5px; color:var(--text2); margin-bottom:8px; }
+.doc-lighting-plan .stage ul{ margin:0 0 0 2px; padding:0; list-style:none; }
+.doc-lighting-plan .stage li{ font-size:13px; color:var(--text2); padding-left:20px; position:relative; margin-bottom:4px; }
+.doc-lighting-plan .stage li::before{ content:"✓"; position:absolute; left:0; color:var(--ok); font-weight:700; }
+.doc-lighting-plan .tag{ font-size:10px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; border-radius:99px; padding:2px 9px; }
+.doc-lighting-plan .tag.plan{ background:var(--accent-bg); color:var(--accent); border:1px solid var(--accent-bd); }
+.doc-lighting-plan .tag.calc{ background:#ecfeff; color:#0e7490; border:1px solid #a5e8f2; }
+.doc-lighting-plan .tag.check{ background:var(--gold-bg); color:var(--gold); border:1px solid var(--gold-bd); }
+.doc-lighting-plan .tag.test{ background:var(--ok-bg); color:var(--ok); border:1px solid var(--ok-bd); }
+
+/* Tables */
+.doc-lighting-plan .table-wrap{ background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:auto; }
+.doc-lighting-plan table{ width:100%; border-collapse:collapse; min-width:520px; }
+.doc-lighting-plan thead th{ background:var(--surface2); font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--text3); padding:12px 16px; text-align:left; border-bottom:1px solid var(--border); white-space:nowrap; }
+.doc-lighting-plan th.r, .doc-lighting-plan td.r{ text-align:right; }
+.doc-lighting-plan tbody td{ padding:12px 16px; border-bottom:1px solid var(--border); font-size:13.5px; vertical-align:top; }
+.doc-lighting-plan tbody tr:last-child td{ border-bottom:none; }
+.doc-lighting-plan tbody tr:hover{ background:var(--surface2); }
+.doc-lighting-plan td.r{ font-family:ui-monospace, Consolas, monospace; }
+.doc-lighting-plan .sub{ font-size:11.5px; color:var(--text3); margin-top:2px; }
+.doc-lighting-plan .total-row td{ border-top:2px solid var(--border2); font-weight:700; background:var(--accent-bg); color:var(--text); font-size:15px; }
+.doc-lighting-plan .total-row td.r{ color:var(--accent); font-family:ui-monospace, Consolas, monospace; }
+
+/* Fee hero block */
+.doc-lighting-plan .fee-block{
+  background:linear-gradient(135deg, #4338ca, #6366f1); color:#fff;
+  border-radius:16px; padding:26px 28px; display:flex; flex-wrap:wrap;
+  justify-content:space-between; align-items:center; gap:18px; margin-bottom:18px;
+}
+.doc-lighting-plan .fee-block .fl{ font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#c7cbf7; margin-bottom:6px; }
+.doc-lighting-plan .fee-block .fv{ font-size:42px; font-weight:800; letter-spacing:-.02em; line-height:1; }
+.doc-lighting-plan .fee-block .fn{ font-size:13px; color:#dfe1fb; margin-top:8px; max-width:360px; }
+.doc-lighting-plan .fee-block .fcov{ display:flex; flex-wrap:wrap; gap:8px; }
+.doc-lighting-plan .fee-block .fcov span{ font-size:12px; font-weight:600; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.25); border-radius:99px; padding:6px 12px; }
+
+/* Milestones */
+.doc-lighting-plan .miles{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.doc-lighting-plan .mile{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px; border-left:3px solid var(--accent2); }
+.doc-lighting-plan .mile .mp{ font-size:22px; font-weight:800; color:var(--accent); }
+.doc-lighting-plan .mile .mt{ font-size:13px; font-weight:700; margin:3px 0; }
+.doc-lighting-plan .mile .md{ font-size:12px; color:var(--text3); }
+
+/* Two-col incl/excl */
+.doc-lighting-plan .list{ list-style:none; padding:0; margin:0; }
+.doc-lighting-plan .list li{ font-size:13.5px; color:var(--text2); padding:7px 0 7px 24px; position:relative; border-bottom:1px solid var(--border); }
+.doc-lighting-plan .list li:last-child{ border-bottom:none; }
+.doc-lighting-plan .list.inc li::before{ content:"✓"; position:absolute; left:0; color:var(--ok); font-weight:700; }
+.doc-lighting-plan .list.exc li::before{ content:"—"; position:absolute; left:0; color:var(--text3); font-weight:700; }
+
+/* Notes */
+.doc-lighting-plan .note{ border-radius:12px; padding:14px 16px; font-size:13.5px; display:flex; gap:10px; align-items:flex-start; }
+.doc-lighting-plan .note.info{ background:var(--accent-bg); border:1px solid var(--accent-bd); color:#3730a3; }
+.doc-lighting-plan .note.warn{ background:var(--gold-bg); border:1px solid var(--gold-bd); color:var(--gold); }
+
+/* Footer */
+.doc-lighting-plan .doc-footer{ border-top:1px solid var(--border); margin-top:46px; padding-top:22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--text3); }
+
+@media (max-width:768px){
+  .doc-lighting-plan .hero h1{ font-size:29px; }
+  .doc-lighting-plan .stats{ grid-template-columns:repeat(2,1fr); }
+  .doc-lighting-plan .grid2,.doc-lighting-plan .grid3,.doc-lighting-plan .miles{ grid-template-columns:1fr; }
+  .doc-lighting-plan .fee-block .fv{ font-size:34px; }
+}
+@media (max-width:480px){ .doc-lighting-plan .stats{ grid-template-columns:1fr; } }
+@media print{
+  .doc-lighting-plan{ background:#fff; }
+  .doc-lighting-plan .hero,.doc-lighting-plan .fee-block{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .doc-lighting-plan .card,.doc-lighting-plan .stage,.doc-lighting-plan .table-wrap,.doc-lighting-plan .mile{ break-inside:avoid; }
+}

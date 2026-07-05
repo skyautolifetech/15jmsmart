@@ -1,0 +1,30 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+*.log
+
+# env
+.env*.local
+.env
+
+# scratch / source-capture (not part of the app)
+/existing_pages
+album.html
+urls.txt
+test.jpg
+
+# typescript
+*.tsbuildinfo

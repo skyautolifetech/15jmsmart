@@ -1,0 +1,494 @@
+<!-- ── HERO ── -->
+<header class="hero">
+  <div class="hero-eyebrow">AutoLifeTech · Technical Specification · 15JM</div>
+  <h1 class="hero-title">Smart Parcel<br>Delivery <em>System</em></h1>
+  <p class="hero-sub">Component specification for the front panel smart lock, access control, and indicator system at 15JM.</p>
+  <div class="hero-meta">
+    <div class="meta-item">
+      <div class="meta-label">Controller</div>
+      <div class="meta-val">Kincony F8</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Keypad</div>
+      <div class="meta-val">Wiegand Numberpad</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Lock</div>
+      <div class="meta-val">Electric Drop Bolt</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">LED</div>
+      <div class="meta-val">WS2812B RGB</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Camera</div>
+      <div class="meta-val">UniFi (TBD)</div>
+    </div>
+  </div>
+</header>
+
+<div class="body">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="nav-group">
+      <div class="nav-group-label">Components</div>
+      <a class="nav-item active" href="#controller"><div class="nav-dot"></div>Controller</a>
+      <a class="nav-item" href="#keypad"><div class="nav-dot"></div>Keypad</a>
+      <a class="nav-item" href="#lock"><div class="nav-dot"></div>Electric Lock</a>
+      <a class="nav-item" href="#led"><div class="nav-dot"></div>LED Indicator</a>
+      <a class="nav-item" href="#camera"><div class="nav-dot"></div>Camera</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">Reference</div>
+      <a class="nav-item" href="#gpio"><div class="nav-dot"></div>GPIO Map</a>
+      <a class="nav-item" href="#relay"><div class="nav-dot"></div>Relay Map</a>
+      <a class="nav-item" href="#wiring"><div class="nav-dot"></div>Wiring Notes</a>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main class="main">
+
+    <!-- 01 CONTROLLER -->
+    <div class="section" id="controller">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <span class="section-title">Controller</span>
+        <span class="section-badge badge-confirmed">Confirmed</span>
+      </div>
+      <div class="comp-card c-gold">
+        <div class="comp-name">Kincony F8</div>
+        <div class="comp-model">ESP32-S3-WROOM-1U (N16R8) · 8CH OMRON Relay · DIN Rail · 12/24V DC</div>
+        <div class="comp-desc">
+          Newest F-series board based on ESP32-S3. 8 removable OMRON 16A relays — 3 for locks, leaving 5 spare. Wired Ethernet (W5500) + WiFi for dual-path reliability. Built-in SSD1306 LCD shows IP and Tuya connection state. Full ESPHome + Home Assistant support via MQTT. DS3231 precision RTC with battery backup. RF433MHz receiver socket. Critically: has <strong style="color:var(--text)">8 physical manual override buttons on the board</strong> — each can toggle a relay even if firmware is down.
+        </div>
+        <div class="pill-row">
+          <span class="pill pill-green">8 OMRON relays (removable)</span>
+          <span class="pill pill-green">8 manual override buttons</span>
+          <span class="pill pill-blue">Ethernet W5500 + WiFi</span>
+          <span class="pill pill-blue">ESPHome / MQTT / Tuya</span>
+          <span class="pill pill-blue">DIN rail mount</span>
+          <span class="pill pill-blue">LCD status display</span>
+          <span class="pill pill-blue">RS485 + RTC + SD card</span>
+          <span class="pill pill-amber">12/24V DC input</span>
+        </div>
+        <div class="note note-info" style="margin-top:14px;">
+          ℹ️ All 8 relays, Wiegand input (GPIO47 + GPIO21), and WS2812B data line (GPIO48) fit within the available free GPIOs. No expander needed.
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 KEYPAD -->
+    <div class="section" id="keypad">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <span class="section-title">Keypad</span>
+        <span class="section-badge badge-confirmed">Confirmed Type</span>
+      </div>
+      <div class="comp-card c-blue">
+        <div class="comp-name">Wiegand Numberpad</div>
+        <div class="comp-model">Seco-Larm SK-2612-SPQ (suggested) · IP66 · Wiegand 26/37-bit</div>
+        <div class="comp-desc">
+          Outdoor-rated Wiegand keypad. Outputs a Wiegand 26-bit signal to F8 GPIO pins (D0 → GPIO47, D1 → GPIO21). PIN entered triggers ESPHome to decode which relay to fire → correct lock opens. Dual-mode: can also act as standalone controller or pure Wiegand reader. Supports proximity card/fob as fallback.
+        </div>
+        <div class="pill-row">
+          <span class="pill pill-green">IP66 outdoor rated</span>
+          <span class="pill pill-green">998 user PIN codes</span>
+          <span class="pill pill-blue">Wiegand 26/37-bit output</span>
+          <span class="pill pill-blue">4–6 digit PIN</span>
+          <span class="pill pill-amber">Tamper alarm</span>
+          <span class="pill pill-gray">Card + PIN dual mode</span>
+        </div>
+        <div class="note note-warn">
+          ⚠️ Run Wiegand cable in conduit. Keep cable run under 100m. The onboard pull-up resistors on GPIO47 and GPIO21 are compatible with Wiegand open-collector outputs — no external resistors needed.
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 LOCK -->
+    <div class="section" id="lock">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <span class="section-title">Electric Lock</span>
+        <span class="section-badge badge-choice">Option A Recommended</span>
+      </div>
+
+      <p style="font-size:12px; color:var(--text2); margin-bottom:20px; line-height:1.8;">
+        Based on the site photos, the existing panel uses a <strong style="color:var(--text)">top-and-bottom rod bolt system</strong> — a vertical rod that engages into the top frame and bottom floor. The correct electric lock approach is to replace or electrify this rod bolt mechanism, not mount a face lock on the door panel.
+      </p>
+
+      <div class="lock-grid">
+
+        <!-- OPTION A -->
+        <div class="lock-card winner">
+          <div style="font-size:9px; letter-spacing:0.2em; color:var(--green); text-transform:uppercase; margin-bottom:8px;">✓ Recommended</div>
+          <div class="lock-name">Option A — Electric Drop Bolt</div>
+          <div class="lock-sub">Trimec TB25KO · 12/24V DC · Fail-Secure · Key Override Built-in</div>
+          <div class="pc-grid">
+            <div>
+              <div class="pc-col-title pro">Pros</div>
+              <div class="pc-item"><span class="pc-dot pro">✓</span>Direct drop-in for existing brass rod bolt — same frame pocket</div>
+              <div class="pc-item"><span class="pc-dot pro">✓</span>Fail-secure — stays LOCKED on power loss</div>
+              <div class="pc-item"><span class="pc-dot pro">✓</span>Key override built into lock body (euro cylinder)</div>
+              <div class="pc-item"><span class="pc-dot pro">✓</span>Door position sensor integrated — no extra reed switch</div>
+              <div class="pc-item"><span class="pc-dot pro">✓</span>Auto-relock after 8 sec — courier just closes door</div>
+              <div class="pc-item"><span class="pc-dot pro">✓</span>1,000kg holding force</div>
+              <div class="pc-item"><span class="pc-dot pro">✓</span>Thermal fuse protection</div>
+              <div class="pc-item"><span class="pc-dot pro">✓</span>163 × 22mm body fits 25–30mm frame clearance</div>
+            </div>
+            <div>
+              <div class="pc-col-title con">Cons</div>
+              <div class="pc-item"><span class="pc-dot con">✗</span>Higher cost (~$150–200 SGD per unit)</div>
+              <div class="pc-item"><span class="pc-dot con">✗</span>Precise frame alignment required</div>
+              <div class="pc-item"><span class="pc-dot con">✗</span>Trimec is Australian brand — order lead time in SG</div>
+              <div class="pc-item"><span class="pc-dot con">✗</span>Near gas line: install with 150mm+ clearance, metallic conduit on all wiring near gas pipe</div>
+            </div>
+          </div>
+          <div class="verdict yes">✓ Recommended for this installation</div>
+        </div>
+
+        <!-- OPTION B -->
+        <div class="lock-card loser">
+          <div style="font-size:9px; letter-spacing:0.2em; color:var(--red); text-transform:uppercase; margin-bottom:8px;">✗ Not Recommended</div>
+          <div class="lock-name">Option B — Solenoid Cabinet Lock</div>
+          <div class="lock-sub">Generic 12V DC surface solenoid bolt</div>
+          <div class="pc-grid">
+            <div>
+              <div class="pc-col-title pro">Pros</div>
+              <div class="pc-item"><span class="pc-dot pro">✓</span>Cheaper (~$15–40 SGD per unit)</div>
+              <div class="pc-item"><span class="pc-dot pro">✓</span>Widely available locally</div>
+              <div class="pc-item"><span class="pc-dot pro">✓</span>Simple surface mount</div>
+              <div class="pc-item"><span class="pc-dot pro">✓</span>Direct 12V relay wiring</div>
+            </div>
+            <div>
+              <div class="pc-col-title con">Cons</div>
+              <div class="pc-item"><span class="pc-dot con">✗</span><strong>No key override</strong> — critical gap for outdoor unattended box</div>
+              <div class="pc-item"><span class="pc-dot con">✗</span>Most variants fail-safe (unlocks on power loss)</div>
+              <div class="pc-item"><span class="pc-dot con">✗</span>Lower holding force — easier to force</div>
+              <div class="pc-item"><span class="pc-dot con">✗</span>No door position monitoring</div>
+              <div class="pc-item"><span class="pc-dot con">✗</span>Not rated for outdoor / humidity</div>
+              <div class="pc-item"><span class="pc-dot con">✗</span>Near gas line: lower quality components, no thermal fuse</div>
+            </div>
+          </div>
+          <div class="verdict no">✗ No key override is a hard disqualifier</div>
+        </div>
+
+      </div>
+
+      <div class="note note-warn">
+        ⚠️ <strong>Gas line proximity (both options):</strong> Run all wiring near the gas pipe in sealed metallic conduit. Maintain 150mm+ clearance. Solenoids draw a brief current spike (~1A) on actuation — not a fire risk at 12V DC but good practice. Option A's built-in thermal fuse provides additional protection that Option B lacks.
+      </div>
+    </div>
+
+    <!-- 04 LED -->
+    <div class="section" id="led">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <span class="section-title">LED Indicator</span>
+        <span class="section-badge badge-confirmed">Confirmed</span>
+      </div>
+
+      <div class="comp-card c-purple">
+        <div class="comp-name">WS2812B Addressable RGB LED</div>
+        <div class="comp-model">5V · Single data wire · GPIO48 on F8 · ESPHome neopixelbus / fastled</div>
+        <div class="comp-desc">
+          Upgraded from dumb 12V LEDs. One WS2812B strip with 3 LEDs (one per compartment) replaces 3 relay channels entirely. Full RGB colour logic in ESPHome automations — no extra relay wiring needed per LED. Powered by separate 5V supply; data line connects to GPIO48 on F8 via a logic level shifter (3.3V → 5V) for clean signal.
+        </div>
+        <div class="pill-row">
+          <span class="pill pill-green">Saves 3 relay channels</span>
+          <span class="pill pill-green">Full RGB colour logic</span>
+          <span class="pill pill-blue">Single data wire (GPIO48)</span>
+          <span class="pill pill-blue">ESPHome neopixelbus</span>
+          <span class="pill pill-amber">5V separate supply</span>
+          <span class="pill pill-amber">Logic level shifter recommended</span>
+        </div>
+      </div>
+
+      <div style="margin-top: 16px;">
+        <div style="font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--text3); margin-bottom:12px;">Colour State Logic</div>
+        <div class="led-grid">
+          <div class="led-item">
+            <div class="led-dot" style="background:#059669; color:#059669;"></div>
+            <div class="led-info">
+              <div class="led-color">Green</div>
+              <div class="led-meaning">Box unlocked — open now</div>
+            </div>
+          </div>
+          <div class="led-item">
+            <div class="led-dot" style="background:#94a3b8; border: 1px solid #cdddf0; box-shadow: none;"></div>
+            <div class="led-info">
+              <div class="led-color">Off</div>
+              <div class="led-meaning">Locked / secure</div>
+            </div>
+          </div>
+          <div class="led-item">
+            <div class="led-dot" style="background:#d97706; color:#d97706;"></div>
+            <div class="led-info">
+              <div class="led-color">Amber flash</div>
+              <div class="led-meaning">Door left open too long</div>
+            </div>
+          </div>
+          <div class="led-item">
+            <div class="led-dot" style="background:#2563eb; color:#2563eb;"></div>
+            <div class="led-info">
+              <div class="led-color">Blue</div>
+              <div class="led-meaning">Parcel inside, collect</div>
+            </div>
+          </div>
+          <div class="led-item">
+            <div class="led-dot" style="background:#fff; border: 1px solid #cdddf0; box-shadow: none;"></div>
+            <div class="led-info">
+              <div class="led-color">White flash</div>
+              <div class="led-meaning">Delivery confirmed</div>
+            </div>
+          </div>
+          <div class="led-item">
+            <div class="led-dot" style="background:#dc2626; color:#dc2626;"></div>
+            <div class="led-info">
+              <div class="led-color">Red</div>
+              <div class="led-meaning">Access denied / alert</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 05 CAMERA -->
+    <div class="section" id="camera">
+      <div class="section-head">
+        <span class="section-num">05</span>
+        <span class="section-title">Camera</span>
+        <span class="section-badge badge-tbd">To Be Decided</span>
+      </div>
+
+      <div class="comp-card c-blue" style="margin-bottom:10px;">
+        <div class="comp-name">Option 1 — UniFi G4 Instant</div>
+        <div class="comp-model">UVC-G4-INS · 2K HD · WiFi · IPX5</div>
+        <div class="comp-desc">No PoE cable needed — runs on WiFi + AC adapter. IPX5 splash-proof. Best if running Cat6A to the panel is not possible. Must mount under overhang for Singapore rain protection.</div>
+        <div class="pill-row">
+          <span class="pill pill-green">No PoE cable needed</span>
+          <span class="pill pill-blue">2K HD + IR night vision</span>
+          <span class="pill pill-blue">2-way audio</span>
+          <span class="pill pill-amber">IPX5 — mount under overhang</span>
+          <span class="pill pill-gray">UniFi ecosystem</span>
+        </div>
+      </div>
+
+      <div class="comp-card c-blue">
+        <div class="comp-name">Option 2 — UniFi G4 Pro / AI Bullet</div>
+        <div class="comp-model">UVC-G4-PRO / UAC-AI-Bullet · 4K · PoE · LPR capable</div>
+        <div class="comp-desc">Wired PoE via Cat6A — more reliable, better image quality, LPR capable for license plate recognition integration. Better long-term choice if Cat6A is being run to the panel anyway for the F8 controller.</div>
+        <div class="pill-row">
+          <span class="pill pill-green">Wired PoE — most reliable</span>
+          <span class="pill pill-green">LPR capable</span>
+          <span class="pill pill-blue">4K resolution</span>
+          <span class="pill pill-blue">UniFi Protect NVR</span>
+          <span class="pill pill-gray">Requires Cat6A run to panel</span>
+        </div>
+      </div>
+
+      <div class="note note-info">
+        ℹ️ <strong>Decision gate:</strong> If Cat6A is being run to the panel for the F8 controller (recommended), go PoE — G4 Pro or AI Bullet. Trigger clip recording on every unlock event via Home Assistant automation → Frigate or UniFi Protect.
+      </div>
+    </div>
+
+    <!-- 06 GPIO MAP -->
+    <div class="section" id="gpio">
+      <div class="section-head">
+        <span class="section-num">06</span>
+        <span class="section-title">GPIO Allocation Map</span>
+        <span class="section-badge badge-confirmed">F8 Pin Define</span>
+      </div>
+
+      <p style="font-size:12px; color:var(--text2); margin-bottom:4px; line-height:1.8;">Available free GPIOs on the F8: <strong style="color:var(--text)">GPIO48, 47, 21, 15</strong> (with pull-up) and <strong style="color:var(--text)">GPIO14</strong> (no pull-up). All three peripherals fit within the available pins.</p>
+
+      <table class="gpio-table">
+        <thead>
+          <tr>
+            <th>GPIO</th>
+            <th>Assigned To</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td>GPIO48</td>
+            <td>WS2812B data line</td>
+            <td>1-Wire with pull-up. Single wire drives all 3 LEDs</td>
+          </tr>
+          <tr class="highlight">
+            <td>GPIO47</td>
+            <td>Wiegand DATA0</td>
+            <td>1-Wire with pull-up — compatible with open-collector Wiegand</td>
+          </tr>
+          <tr class="highlight">
+            <td>GPIO21</td>
+            <td>Wiegand DATA1</td>
+            <td>1-Wire with pull-up — no external resistors needed</td>
+          </tr>
+          <tr>
+            <td>GPIO15</td>
+            <td>Door sensor / spare</td>
+            <td>1-Wire with pull-up. Use for TB25KO door position monitor</td>
+          </tr>
+          <tr>
+            <td>GPIO14</td>
+            <td>Spare</td>
+            <td>Free GPIO, no pull-up. Future expansion</td>
+          </tr>
+          <tr style="color:var(--text3)">
+            <td>GPIO1, 2</td>
+            <td style="color:var(--text3)">Ethernet W5500</td>
+            <td style="color:var(--text3)">Reserved — do not use</td>
+          </tr>
+          <tr style="color:var(--text3)">
+            <td>GPIO4–7</td>
+            <td style="color:var(--text3)">Analog inputs A1–A4</td>
+            <td style="color:var(--text3)">Reserved — do not use</td>
+          </tr>
+          <tr style="color:var(--text3)">
+            <td>GPIO8, 18</td>
+            <td style="color:var(--text3)">I2C (relays + display)</td>
+            <td style="color:var(--text3)">Reserved — do not use</td>
+          </tr>
+          <tr style="color:var(--text3)">
+            <td>GPIO16, 17</td>
+            <td style="color:var(--text3)">RS485 RX/TX</td>
+            <td style="color:var(--text3)">Reserved — do not use</td>
+          </tr>
+          <tr style="color:var(--text3)">
+            <td>GPIO38, 39</td>
+            <td style="color:var(--text3)">Tuya module</td>
+            <td style="color:var(--text3)">Reserved — do not use</td>
+          </tr>
+          <tr style="color:var(--text3)">
+            <td>GPIO40</td>
+            <td style="color:var(--text3)">RF433 receiver</td>
+            <td style="color:var(--text3)">Reserved — do not use</td>
+          </tr>
+          <tr style="color:var(--text3)">
+            <td>GPIO41–44</td>
+            <td style="color:var(--text3)">Ethernet W5500</td>
+            <td style="color:var(--text3)">Reserved — do not use</td>
+          </tr>
+          <tr style="color:var(--text3)">
+            <td>GPIO9–13</td>
+            <td style="color:var(--text3)">SD Card SPI</td>
+            <td style="color:var(--text3)">Reserved — do not use</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 07 RELAY MAP -->
+    <div class="section" id="relay">
+      <div class="section-head">
+        <span class="section-num">07</span>
+        <span class="section-title">Relay Channel Map</span>
+        <span class="section-badge badge-confirmed">8 CH OMRON</span>
+      </div>
+
+      <p style="font-size:12px; color:var(--text2); margin-bottom:4px; line-height:1.8;">WS2812B frees up 3 relay channels previously needed for dumb LEDs. Only 3 relays needed for locks — 5 remain spare.</p>
+
+      <table class="relay-table">
+        <thead>
+          <tr>
+            <th>Relay</th>
+            <th>Function</th>
+            <th>Type</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>R1</td>
+            <td>Lock — Delivery Box</td>
+            <td><span class="pill pill-green" style="font-size:10px;">Active</span></td>
+            <td>Momentary pulse to TB25KO solenoid. 12V DC</td>
+          </tr>
+          <tr>
+            <td>R2</td>
+            <td>Lock — Collection Box</td>
+            <td><span class="pill pill-green" style="font-size:10px;">Active</span></td>
+            <td>Momentary pulse to TB25KO solenoid. 12V DC</td>
+          </tr>
+          <tr>
+            <td>R3</td>
+            <td>Lock — Box 3 (TBD)</td>
+            <td><span class="pill pill-amber" style="font-size:10px;">Pending</span></td>
+            <td>Reserved for third compartment if needed</td>
+          </tr>
+          <tr class="spare">
+            <td>R4</td>
+            <td>Spare</td>
+            <td><span class="pill pill-gray" style="font-size:10px;">Free</span></td>
+            <td>Available — future expansion</td>
+          </tr>
+          <tr class="spare">
+            <td>R5</td>
+            <td>Spare</td>
+            <td><span class="pill pill-gray" style="font-size:10px;">Free</span></td>
+            <td>Available — future expansion</td>
+          </tr>
+          <tr class="spare">
+            <td>R6</td>
+            <td>Spare</td>
+            <td><span class="pill pill-gray" style="font-size:10px;">Free</span></td>
+            <td>Available — future expansion</td>
+          </tr>
+          <tr class="spare">
+            <td>R7</td>
+            <td>Spare</td>
+            <td><span class="pill pill-gray" style="font-size:10px;">Free</span></td>
+            <td>Available — future expansion</td>
+          </tr>
+          <tr class="spare">
+            <td>R8</td>
+            <td>Spare</td>
+            <td><span class="pill pill-gray" style="font-size:10px;">Free</span></td>
+            <td>Available — future expansion</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 08 WIRING NOTES -->
+    <div class="section" id="wiring">
+      <div class="section-head">
+        <span class="section-num">08</span>
+        <span class="section-title">Wiring & Installation Notes</span>
+        <span class="section-badge badge-choice">Important</span>
+      </div>
+
+      <div class="comp-card c-amber">
+        <div class="comp-name">Power Architecture</div>
+        <div class="comp-desc" style="margin-bottom:0;">
+          Single 12V DC Mean Well DIN rail PSU powers the F8 controller and all lock solenoids. Separate 5V supply (small DIN rail PSU or DC-DC step-down from 12V) powers the WS2812B LEDs. UPS / 12V battery backup (7Ah SLA) keeps controller + locks alive during power cuts — prevents any lockout scenario.
+        </div>
+      </div>
+
+      <div class="comp-card c-amber" style="margin-top:10px;">
+        <div class="comp-name">Cable Runs</div>
+        <div class="comp-desc" style="margin-bottom:0;">
+          All cables in outdoor-rated metallic conduit. Cat6A for F8 controller (PoE switch → front panel enclosure). 2-core shielded for Wiegand keypad (under 100m). 2-core for each lock solenoid (12V + GND). 3-core for WS2812B (5V, GND, Data). All conduit runs sealed at entry points with weatherproof glands.
+        </div>
+      </div>
+
+      <div class="note note-danger" style="margin-top:12px;">
+        🔴 <strong>Gas line safety:</strong> Maintain 150mm+ clearance between all electrical conduit/wiring and the gas pipe. Use metallic conduit (not PVC) near the gas meter section. All junction points near gas to be inspected by licensed electrician before commissioning.
+      </div>
+
+      <div class="note note-success" style="margin-top:10px;">
+        ✅ <strong>Anti-lockout — three layers:</strong> (1) TB25KO auto-relock + key cylinder override on each lock, (2) 12V battery backup keeps controller and locks powered through power cuts, (3) F8 physical manual relay buttons allow relay operation even if firmware fails.
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div><span>AutoLifeTech</span> · 15JM Smart Parcel Delivery System · Technical Specification</div>
+  <div>autolifetech.com · <span>+65 9221 2224</span></div>
+</footer>
