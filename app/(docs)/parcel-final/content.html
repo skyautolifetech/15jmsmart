@@ -71,11 +71,6 @@
       </div>
       <div class="bom-item p">
         <div class="bom-label">Misc</div>
-        <div class="bom-name">Manual override kit</div>
-        <div class="bom-detail">Rope / pull tab · 3D printed cable guide (PETG/ASA) · PVC conduit pipe</div>
-      </div>
-      <div class="bom-item p">
-        <div class="bom-label">Misc</div>
         <div class="bom-name">Controller enclosure</div>
         <div class="bom-detail">Mechanical cam lock · IP65 DIN rail enclosure · homeowner key only</div>
       </div>
@@ -144,7 +139,6 @@
         <div class="locker-row"><span>LED relay</span><span>R4</span></div>
         <div class="locker-row"><span>Contact sensor</span><span>Digital input 1</span></div>
         <div class="locker-row"><span>Access</span><span>Courier PIN</span></div>
-        <div class="locker-row"><span>Override</span><span>Pull tab D</span></div>
       </div>
       <div class="locker collection">
         <div class="locker-name">Collection box</div>
@@ -152,7 +146,6 @@
         <div class="locker-row"><span>LED relay</span><span>R5</span></div>
         <div class="locker-row"><span>Contact sensor</span><span>Digital input 2</span></div>
         <div class="locker-row"><span>Access</span><span>Courier PIN</span></div>
-        <div class="locker-row"><span>Override</span><span>Pull tab C</span></div>
       </div>
       <div class="locker tbd">
         <div class="locker-name">Box 3 — TBD</div>
@@ -160,7 +153,6 @@
         <div class="locker-row"><span>LED relay</span><span>R6</span></div>
         <div class="locker-row"><span>Contact sensor</span><span>Digital input 3</span></div>
         <div class="locker-row"><span>Access</span><span>TBD</span></div>
-        <div class="locker-row"><span>Override</span><span>Pull tab B3</span></div>
       </div>
     </div>
     <div class="note note-blue">
@@ -252,19 +244,11 @@
         <div class="bom-name">F8 onboard relay buttons</div>
         <div class="bom-detail">Open controller cam lock → press relay button on F8 board directly → fires solenoid. Works even if ESPHome firmware crashes, as long as board is powered.</div>
       </div>
-      <div class="bom-item a">
-        <div class="bom-label">Layer 2 — Mechanical</div>
-        <div class="bom-name">Pull tab rope system</div>
-        <div class="bom-detail">Rope attached to solenoid lever, routed through PVC pipe + 3D printed guide into controller enclosure. Pull tab D/C/B3 — labelled. Zero power dependency. Works on total power failure.</div>
-      </div>
       <div class="bom-item b">
-        <div class="bom-label">Layer 3 — Software</div>
+        <div class="bom-label">Layer 2 — Software</div>
         <div class="bom-name">Power cycle F8</div>
         <div class="bom-detail">Reboot resets relay states. ESPHome boots in ~30 seconds. Then use app or onboard buttons to fire relay normally.</div>
       </div>
-    </div>
-    <div class="note note-amber">
-      // Pull tab rope material: use 1.5mm stainless steel cable, not rope — more durable outdoors, less stretch, better tactile feedback. Terminate both ends with stainless ferrule crimps to prevent fraying.
     </div>
   </section>
 
@@ -282,19 +266,9 @@
         <div class="rb-mitigation">→ Mitigation: test on bench before mounting. ESPHome forum has Kincony Wiegand YAML examples. Fall back to standalone keypad controller mode if needed.</div>
       </div>
       <div class="roadblock">
-        <div class="rb-title">// Manual pull tab — theory not yet tested</div>
-        <div class="rb-desc">Cable routing through PVC pipe and 3D printed guide is mechanically sound in theory. Cable friction, bend radius, and lever engagement distance are real-world variables not yet validated.</div>
-        <div class="rb-mitigation">→ Mitigation: mock up with one locker first before installing all three. Test full pull force and cable travel before finalising routing.</div>
-      </div>
-      <div class="roadblock">
         <div class="rb-title">// Dome camera — now wired via Flex 2.5G</div>
         <div class="rb-desc">Originally planned as WiFi due to no LAN cable at the panel. With the UniFi Flex 2.5G in the controller enclosure, the dome camera above the parcel system can now be wired PoE — more reliable and better image quality.</div>
         <div class="rb-mitigation">→ Resolved: short Cat6A run from Flex 2.5G port to dome mount point above panel. WiFi no longer needed for this camera.</div>
-      </div>
-      <div class="roadblock">
-        <div class="rb-title">// 3D printed parts — outdoor heat</div>
-        <div class="rb-desc">PLA will warp and soften in Singapore outdoor temperatures, especially inside a dark metal enclosure in direct sun. Parts will fail within months.</div>
-        <div class="rb-mitigation">→ Mitigation: print in PETG or ASA only. Both are heat-stable above 80°C and UV-resistant. Do not use PLA for any outdoor components.</div>
       </div>
     </div>
   </section>
@@ -316,16 +290,6 @@
         <div class="bom-label">Software</div>
         <div class="bom-name">ESPHome bench test</div>
         <div class="bom-detail">Flash F8, configure Wiegand YAML, test PIN → relay mapping before any panel installation</div>
-      </div>
-      <div class="bom-item a">
-        <div class="bom-label">Mechanical</div>
-        <div class="bom-name">Pull tab prototype</div>
-        <div class="bom-detail">Mock up cable routing on one locker. Validate lever engagement, cable travel distance, and pull force</div>
-      </div>
-      <div class="bom-item a">
-        <div class="bom-label">Mechanical</div>
-        <div class="bom-name">3D print cable guides</div>
-        <div class="bom-detail">Design and print in PETG/ASA. Test fit in PVC conduit before committing to final routing</div>
       </div>
       <div class="bom-item b">
         <div class="bom-label">Network</div>

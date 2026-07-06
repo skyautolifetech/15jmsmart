@@ -28,15 +28,6 @@ export const groups: DocGroup[] = [
         icon: "🏛️",
         accent: "master",
       },
-      {
-        slug: "smart-home-plan",
-        title: "Smart Device Planning List",
-        blurb:
-          "The full planning inventory behind the master plan — 176+ device types across eight scope areas (smart devices, electrical, AI, network, safety, office, robotics, electronics), each protocol-tagged (Zigbee, Matter, wired, PoE).",
-        pill: "Inventory",
-        icon: "🗂️",
-        accent: "scope",
-      },
     ],
   },
   {
@@ -71,27 +62,18 @@ export const groups: DocGroup[] = [
       },
       {
         slug: "stair-lighting",
-        title: "Stair Lighting Plan",
+        title: "Stair Lighting Plan (OLD)",
         blurb:
-          "Lighting design for the stairwell — fixture selection, control and layout across levels.",
-        pill: "Plan",
-        icon: "💡",
-        accent: "light",
-      },
-      {
-        slug: "lighting-schedule",
-        title: "Lighting Schedule & Fixture Count",
-        blurb:
-          "Every luminaire counted per level and per area off the M&E Point Layout — 123 recessed downlights, 31 cove / LED-strip zones, 10 chandeliers and 5 exhaust fans — specified to the Flexify Concept premium range (anti-flicker, CRI 93+, ~$150/downlight), with an indicative BOM.",
-        pill: "Schedule",
+          "OLD — retained for reference only. Superseded by the combined Lighting Design Proposal & Schedule.",
+        pill: "Old",
         icon: "💡",
         accent: "light",
       },
       {
         slug: "lighting-proposal",
-        title: "Comprehensive Lighting Design Proposal",
+        title: "Lighting Design Proposal & Schedule",
         blurb:
-          "Whole-house architectural & smart lighting scheme — layered design, Flexify Concept luminaires (anti-flicker, CRI 93+, warm–cool dimmable), lux targets, scene control, energy summary and delivery phasing. (Sample design pending the M&E Point Layout.)",
+          "The whole-house lighting document — layered design with Flexify Concept luminaires (anti-flicker, CRI 93+, warm–cool dimmable), Yeelight Pro smart switches + required Bluetooth mesh hub, lux targets and scenes, plus the full per-floor schedule (123 downlights counted, final count may reach ~200; outdoor lights from a local supplier) with an indicative BOM.",
         pill: "Proposal",
         icon: "✨",
         accent: "light",
@@ -118,15 +100,6 @@ export const groups: DocGroup[] = [
         pill: "Plan",
         icon: "📦",
         accent: "parcel",
-      },
-      {
-        slug: "parcel-spec",
-        title: "Parcel System — Technical Specification",
-        blurb:
-          "Hardware, wiring and integration specification for the smart parcel delivery system.",
-        pill: "Spec",
-        icon: "🔧",
-        accent: "spec",
       },
     ],
   },

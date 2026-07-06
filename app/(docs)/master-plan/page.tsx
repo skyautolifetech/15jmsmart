@@ -40,8 +40,7 @@ const floors = [
   { f: "Basement", b: <><b>Entertainment & utility.</b> Family/entertainment zone with cinema-grade scenes, golf simulator, wine cellar climate watch, laundry with per-machine leak + energy sensing, helper's quarters, local DB resets, robot-vacuum dock and lift access.</> },
   { f: "Level 1", b: <><b>Arrival & living.</b> LPR-driven gate arrival, foyer welcome scenes, layered living/dining lighting, wet & dry kitchen task light and appliance control, parcel-locker flow at the gate, pool-deck lighting and pump schedules, W42 sliding door.</> },
   { f: "Level 2", b: <><b>Bedrooms.</b> Four bedrooms with UniFi Access on every door, per-room circadian lighting, bedside scene control, motorised curtains, AC zoned per occupant, 8DOORS leaves integrated as they land.</> },
-  { f: "Level 3", b: <><b>Master suite.</b> Master bedroom + toilet with W42 sliding door, wake-up curtain + light choreography, ensuite mirror scenes, wardrobe humidity watch, private AV.</> },
-  { f: "Attic", b: <><b>Gym & flex.</b> Track-lit gym with workout scenes and AQ-triggered ventilation, robot-lift head station, roof-terrace and skylight weather automation.</> },
+  { f: "L3 / Attic", b: <><b>Master suite, gym & flex</b> (Level 3 and the attic are the same floor). Master bedroom + toilet with W42 sliding door, wake-up curtain + light choreography, ensuite mirror scenes, wardrobe humidity watch, private AV — plus the track-lit gym with workout scenes, AQ-triggered ventilation, the robot-lift head station and roof-terrace / skylight weather automation.</> },
   { f: "Outdoor", b: <><b>Grounds.</b> Façade & garden astro-clock lighting, irrigation with rain-skip and soil sensors, gate operators front/side/back, perimeter cameras and future lawn robot.</> },
 ];
 
@@ -56,7 +55,7 @@ const scenes = [
 
 const budget = [
   { item: "UniFi — network, CCTV, access, gates & sensors", link: "/unifi-bom", note: "smart-home proposal, inc-GST", val: "$85,945.41" },
-  { item: "Lighting — Flexify Concept luminaires (hardware)", link: "/lighting-schedule", note: "123 downlights + cove, indicative retail", val: "~$24,952" },
+  { item: "Lighting — Flexify Concept luminaires (hardware)", link: "/lighting-proposal", note: "123 downlights counted (may reach ~200) + cove, indicative retail", val: "~$24,952" },
   { item: "Electrical works — preliminary quotes", link: "/electrical-costing", note: "combined inc-GST; planning envelope up to ~$138k", val: "$92,279.40" },
   { item: "Home Assistant — programming & platform", link: "/home-automation", note: "one-time (excl. $5,000/mth AI concierge)", val: "$34,100.00" },
 ];
@@ -270,10 +269,10 @@ export default function MasterPlanPage() {
                   <tr><td><Link href="/smart-home-plan">Smart Device Planning List</Link></td><td>The 176+ device inventory across all eight scope areas, protocol-tagged.</td></tr>
                   <tr><td><Link href="/home-automation">Home Assistant Programming Proposal</Link></td><td>The brain: platform, integrations, scene library, dashboards, AI concierge, delivery plan.</td></tr>
                   <tr><td><Link href="/unifi-bom">UniFi Smart-Home Proposal</Link></td><td>Network, CCTV, door access, gates, LPR, intercom and safety sensors with itemised pricing.</td></tr>
-                  <tr><td><Link href="/lighting-proposal">Lighting Design Proposal</Link> · <Link href="/lighting-schedule">Schedule &amp; Fixture Count</Link> · <Link href="/stair-lighting">Stair Plan</Link></td><td>The layered lighting design, the 123-downlight schedule on Flexify Concept, and the stair detail.</td></tr>
+                  <tr><td><Link href="/lighting-proposal">Lighting Design Proposal &amp; Schedule</Link> · <Link href="/stair-lighting">Stair Plan (OLD)</Link></td><td>The combined layered lighting design + full per-floor schedule on Flexify Concept with Yeelight Pro control; the old stair plan is retained for reference.</td></tr>
                   <tr><td><Link href="/electrical">Electrical Review</Link> · <Link href="/electrical-costing">Preliminary Costing</Link></td><td>The independent SLD/workmanship review, remediation list and anonymised quote transcription.</td></tr>
                   <tr><td><Link href="/motorised-doors">Motorised Doors &amp; Gates</Link> · <Link href="/w42-spec">W42 Spec (EN)</Link></td><td>Every motorised opening, ownership, wiring to UniFi Access, and the translated operator datasheet.</td></tr>
-                  <tr><td><Link href="/gate-entrance">Gate &amp; Entrance</Link> · <Link href="/parcel-final">Parcel Plan</Link> · <Link href="/parcel-spec">Parcel Spec</Link></td><td>The arrival experience: gate access methods and the parcel-delivery system end to end.</td></tr>
+                  <tr><td><Link href="/gate-entrance">Gate &amp; Entrance</Link> · <Link href="/parcel-final">Parcel Plan</Link></td><td>The arrival experience: gate access methods and the parcel-delivery system end to end.</td></tr>
                   <tr><td><Link href="/robotics">The Robotic Home</Link></td><td>Vacuum fleet, robot lift and humanoid-readiness — the forward plan this architecture prepares for.</td></tr>
                   <tr><td><Link href="/wiring">Future-Proof Wiring Guide</Link></td><td>The cabling bible: Cat6A/fibre/AV/control standards underpinning layer L0.</td></tr>
                   <tr><td><Link href="/acmv-analysis">ACMV Analysis</Link> · <Link href="/pool-area">Pool Area Plan</Link> · <Link href="/curtain">Curtain Review</Link></td><td>Comfort systems: cooling capacity, the pool deck services, and the window-treatment audit.</td></tr>
