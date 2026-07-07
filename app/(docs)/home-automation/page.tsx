@@ -87,7 +87,7 @@ export default function HomeAutomationPage() {
               <span>📍 Novena, Singapore</span>
               <span>🧠 Platform: Home Assistant (local-first)</span>
               <span>💲 SGD · one-time {fmt(oneTimeTotal)} + {fmt(AI_MONTHLY)}/mth AI</span>
-              <span>🤝 Prepared for the homeowner</span>
+              <span>🤝 Prepared for Shirley & David</span>
             </div>
           </div>
         </header>
@@ -97,7 +97,7 @@ export default function HomeAutomationPage() {
             {/* 01 executive summary */}
             <div className="intro">
               <p>
-                Dear Homeowner, the house already has excellent systems on order — UniFi networking,
+                Dear Shirley and David, the house already has excellent systems on order — UniFi networking,
                 cameras and door access; premium Flexify Concept lighting; motorised doors and gates;
                 safety sensors; a parcel system. What it does not yet have is <b>one place where they
                 all work together</b>. This proposal delivers that: a professionally programmed{" "}

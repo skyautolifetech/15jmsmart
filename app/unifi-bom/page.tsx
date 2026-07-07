@@ -20,7 +20,7 @@ export const metadata = {
 const GST = 0.09;
 const PROJECT_MGMT = 16000;
 
-type Line = { name: string; note?: string; qty: number; unit: number; tbc?: boolean };
+type Line = { name: string; note?: string; qty: number; unit: number; tbc?: boolean; oldQty?: number; oldUnit?: number; omitted?: boolean };
 type Block = { label: string; lines: Line[] }; // Equipment / Installation
 type SubSystem = { name?: string; blocks: Block[] };
 type System = {
@@ -37,7 +37,7 @@ type System = {
 const fmt = (n: number) =>
   "$" + n.toLocaleString("en-SG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-const lineTotal = (l: Line) => (l.tbc ? 0 : l.qty * l.unit);
+const lineTotal = (l: Line) => (l.tbc || l.omitted ? 0 : l.qty * l.unit);
 const blockTotal = (b: Block) => b.lines.reduce((s, l) => s + lineTotal(l), 0);
 const subTotal = (s: SubSystem) => s.blocks.reduce((sum, b) => sum + blockTotal(b), 0);
 const systemTotal = (sys: System) => sys.subs.reduce((sum, s) => sum + subTotal(s), 0);
@@ -67,7 +67,7 @@ const systems: System[] = [
             label: "Equipment",
             lines: [
               { name: "UniFi Pro XG 48 PoE", qty: 1, unit: 3800 },
-              { name: "UniFi U7-Pro XGS", qty: 12, unit: 460 },
+              { name: "UniFi U7-Pro XGS", qty: 10, oldQty: 12, unit: 460 },
               { name: "Toolless Mini Rack", qty: 1, unit: 400 },
               { name: "24-Port Blank Keystone Patch Panel", qty: 2, unit: 45 },
               { name: "CAT6A Keystone Coupler 12-Pack", qty: 4, unit: 75 },
@@ -110,7 +110,7 @@ const systems: System[] = [
               { name: "UniFi Video Camera, AI Dome", qty: 6, unit: 600 },
               { name: "UniFi Video Camera, G6 Dome", qty: 6, unit: 415 },
               { name: "UniFi Video Camera, AI Theta", qty: 4, unit: 480 },
-              { name: "8TB Surveillance-Grade HDD", qty: 4, unit: 535 },
+              { name: "8TB Surveillance-Grade HDD", qty: 2, oldQty: 4, unit: 535 },
             ],
           },
           {
@@ -155,7 +155,7 @@ const systems: System[] = [
             lines: [
               { name: "Cable Testing", note: "Fluke cable testing with report generation", qty: 6, unit: 80 },
               { name: "Door access installation with PSU, EM-Lock package", qty: 6, unit: 1500 },
-              { name: "PS — Engineer resources for deployment & configuration", qty: 6, unit: 950 },
+              { name: "PS — Engineer resources for deployment & configuration", qty: 6, unit: 800, oldUnit: 950 },
             ],
           },
         ],
@@ -179,7 +179,7 @@ const systems: System[] = [
             lines: [
               { name: "Cable Testing", note: "Fluke cable testing with report generation", qty: 2, unit: 80 },
               { name: "Door access installation with PSU, EM-Lock package", qty: 1, unit: 1800 },
-              { name: "PS — Engineer resources for deployment & configuration", qty: 1, unit: 950 },
+              { name: "PS — Engineer resources for deployment & configuration", qty: 1, unit: 800, oldUnit: 950 },
             ],
           },
         ],
@@ -220,8 +220,8 @@ const systems: System[] = [
               { name: "Smoke & CO Alarm (USL-Smoke)", note: "Early-access — indicative SG price", qty: 6, unit: 129 },
               { name: "SuperLink Gateway (USL-Gateway)", note: "Hub for the wireless sensors", qty: 1, unit: 199 },
               { name: "Environmental Sensor", note: "Leak / temperature / humidity", qty: 3, unit: 79 },
-              { name: "Motion Sensor", qty: 2, unit: 79 },
-              { name: "Siren (PoE)", qty: 1, unit: 169 },
+              { name: "Motion Sensor", note: "Not required — owner\u2019s decision", qty: 2, unit: 79, omitted: true },
+              { name: "Siren (PoE)", note: "Not required — owner\u2019s decision", qty: 1, unit: 169, omitted: true },
             ],
           },
           {
@@ -269,8 +269,7 @@ export default function UniFiBomPage() {
           <div className="meta">
             <span>📍 Novena, Singapore</span>
             <span>🏷️ Proposal dated 23 Jun 2026</span>
-            <span>💲 SGD · GST 9%</span>
-            <span>🤝 Prepared for the homeowner</span>
+
           </div>
         </div>
       </header>
@@ -280,7 +279,7 @@ export default function UniFiBomPage() {
           {/* ---- Executive summary ---- */}
           <div className="intro">
             <p>
-              Dear Homeowner, thank you for the opportunity to propose the smart-home systems for
+              Dear Shirley and David, thank you for the opportunity to propose the smart-home systems for
               <b> 15 Jalan Merlimau</b>. Our recommendation is built end-to-end on <b>Ubiquiti UniFi</b>
               {" "}— one ecosystem, one app, and one team to install and support it — so the network,
               cameras, door access and safety sensors all work together seamlessly.
@@ -370,14 +369,15 @@ export default function UniFiBomPage() {
                                 <td colSpan={4}>{b.label}</td>
                               </tr>
                               {b.lines.map((l, li) => (
-                                <tr key={li}>
+                                <tr key={li} className={l.omitted ? "omitted" : undefined}>
                                   <td>
                                     <span className="item-name">{l.name}</span>
+                                    {l.omitted && <span className="tag-om">omitted</span>}
                                     {l.note && <span className="sub">{l.note}</span>}
                                   </td>
-                                  <td className="num">{l.qty}</td>
-                                  <td className="num">{l.tbc ? "TBC" : fmt(l.unit)}</td>
-                                  <td className="num">{l.tbc ? "TBC" : fmt(l.qty * l.unit)}</td>
+                                  <td className="num">{l.oldQty != null && <><s>{l.oldQty}</s>{" "}</>}{l.qty}</td>
+                                  <td className="num">{l.tbc ? "TBC" : <>{l.oldUnit != null && <><s>{fmt(l.oldUnit)}</s>{" "}</>}{fmt(l.unit)}</>}</td>
+                                  <td className="num">{l.tbc ? "TBC" : l.omitted ? "—" : fmt(l.qty * l.unit)}</td>
                                 </tr>
                               ))}
                             </Fragment>
@@ -443,6 +443,41 @@ export default function UniFiBomPage() {
                 <tr className="tot-row">
                   <td colSpan={3}>Grand total (inc-GST)</td>
                   <td className="num">{fmt(grandTotal)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          {/* ---- Payment terms ---- */}
+          <div className="sec-head">
+            <h2>Payment terms</h2>
+            <span className="ln" />
+            <span className="ct">three payments</span>
+          </div>
+          <div className="tbl-wrap">
+            <table className="bom">
+              <thead>
+                <tr>
+                  <th>Payment</th>
+                  <th>Covers</th>
+                  <th className="num">Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>1st payment</b></td>
+                  <td>Coordination and planning</td>
+                  <td className="num">{fmt(30000)}</td>
+                </tr>
+                <tr>
+                  <td><b>2nd payment</b></td>
+                  <td>Purchase of equipment</td>
+                  <td className="num">{fmt(40000)}</td>
+                </tr>
+                <tr>
+                  <td><b>3rd payment</b></td>
+                  <td>Remainder — on completion &amp; handover</td>
+                  <td className="num">{fmt(grandTotal - 70000)}<span className="sub">based on the current grand total of {fmt(grandTotal)}</span></td>
                 </tr>
               </tbody>
             </table>

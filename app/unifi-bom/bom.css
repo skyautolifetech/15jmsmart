@@ -147,3 +147,10 @@ table.bom .opt-tot td { background: #fff7ed; font-weight: 800; color: #9a3412; b
   .cta .steps { gap: 8px; }
   .optional-note { font-size: 9.5px; }
 }
+
+/* revision strike-throughs + omitted lines */
+table.bom td s { color: #b91c1c; text-decoration-color: #b91c1c; margin-right: 2px; }
+.omitted .item-name { text-decoration: line-through; color: var(--muted); }
+.omitted td { color: var(--muted); }
+.tag-om { display: inline-block; margin-left: 8px; font-size: 10px; font-weight: 800; letter-spacing: 0.04em;
+  text-transform: uppercase; color: #b91c1c; background: #fee2e2; border: 1px solid #fecaca; border-radius: 999px; padding: 2px 8px; }
