@@ -44,7 +44,7 @@ const groups: Group[] = [
       { scope: "Pool decking", person: "Chloe", phone: "81115346", phoneLabel: "8111 5346", status: "active" },
       { scope: "Jacuzzi — Lucien outdoor whirlpool", vendor: "Inovo", link: "https://inovo.com.sg/product/luxury-lucien-outdoor-jacuzzi-whirlpool-hot-tub-spa/", linkLabel: "product page", status: "active", note: "1× near existing handrail, pool area" },
       { scope: "Swim jet", vendor: "iGarden", link: "https://www.igarden.ai/swim_jet_x", linkLabel: "product page", status: "tbc" },
-      { scope: "Landscaping", vendor: "—", status: "owner", note: "Sky will settle directly" },
+      { scope: "Landscaping", vendor: "Nature Landscaping", person: "Vanitha", phone: "82009405", phoneLabel: "8200 9405", status: "active" },
     ],
   },
   {
@@ -55,7 +55,6 @@ const groups: Group[] = [
       { scope: "L2 bedroom doors (8DOORS)", vendor: "8DOORS", status: "active" },
       { scope: "Sliding door", status: "tbc" },
       { scope: "Marble stairs", person: "WeChat contact 2", status: "active", note: "coordinated via WeChat" },
-      { scope: "Stair (works)", status: "finding", note: "options being sourced" },
       { scope: "Lift", vendor: "Schindler Lifts (Singapore) Pte Ltd", person: "Aaron", phone: "84689609", phoneLabel: "8468 9609", status: "active" },
     ],
   },
