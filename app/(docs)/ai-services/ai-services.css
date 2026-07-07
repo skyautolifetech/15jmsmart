@@ -1,0 +1,93 @@
+/* SKY's AI Team — Special Services retainer proposal. Violet accent. */
+
+.svc-accent { color: #7c3aed; }
+
+.doc-svc .sec-head { display: flex; align-items: center; gap: 12px; margin: 42px 0 14px; }
+.doc-svc .sec-head h2 { font-size: clamp(18px, 2.6vw, 22px); }
+.doc-svc .sec-head .ln { flex: 1; height: 1px; background: var(--line); }
+.doc-svc .sec-head .ct { font-size: 12px; color: var(--muted); font-weight: 700; }
+.doc-svc .lead { color: var(--muted); font-size: 14.5px; margin: 0 0 16px; max-width: 820px; line-height: 1.65; }
+
+/* flexible-scope banner */
+.doc-svc .flexnote { background: #f5f3ff; border: 2px solid #a78bfa; border-radius: 14px; padding: 18px 20px; margin: 26px 0 6px; display: flex; gap: 12px; align-items: flex-start; }
+.doc-svc .flexnote .ic { font-size: 22px; line-height: 1.2; }
+.doc-svc .flexnote h3 { font-size: 15px; font-weight: 800; color: #5b21b6; margin: 0 0 6px; }
+.doc-svc .flexnote p { font-size: 13.5px; color: #4c1d95; margin: 0; line-height: 1.6; }
+.doc-svc .flexnote b { color: #3b0764; }
+
+/* intro */
+.doc-svc .intro { background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 55%, #ffffff 100%); border: 1px solid #ddd6fe; border-radius: 16px; padding: 22px 24px; margin: 20px 0 8px; }
+.doc-svc .intro p { font-size: 14.5px; color: #3b0764; line-height: 1.7; margin: 0 0 12px; }
+.doc-svc .intro p:last-child { margin-bottom: 0; }
+.doc-svc .intro b { color: #5b21b6; }
+.doc-svc .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0 4px; }
+@media (max-width: 760px) { .doc-svc .pillars { grid-template-columns: 1fr 1fr; } }
+.doc-svc .pillar { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px; border-top: 3px solid #7c3aed; }
+.doc-svc .pillar .pi { font-size: 22px; line-height: 1; }
+.doc-svc .pillar .pt { font-size: 13.5px; font-weight: 800; color: var(--ink); margin: 8px 0 3px; }
+.doc-svc .pillar .pd { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+/* idea cards */
+.doc-svc .ideas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 760px) { .doc-svc .ideas { grid-template-columns: 1fr; } }
+.doc-svc .idea { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 15px 17px; border-left: 3px solid #7c3aed; }
+.doc-svc .idea .ih { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 14px; color: var(--ink); margin-bottom: 5px; }
+.doc-svc .idea .ih .em { font-size: 18px; }
+.doc-svc .idea p { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.6; }
+.doc-svc .idea p b { color: var(--ink); }
+
+/* service chips / lists */
+.doc-svc .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+.doc-svc .chips .c { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; color: #4c1d95; background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 999px; padding: 6px 13px; }
+.doc-svc .chips .c .n { font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: #7c3aed; }
+
+/* family-only note */
+.doc-svc .family { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 13px 16px; font-size: 13px; color: #713f12; margin-top: 12px; line-height: 1.6; }
+.doc-svc .family b { color: #92400e; }
+
+/* how the month works */
+.doc-svc .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 680px) { .doc-svc .flow { grid-template-columns: 1fr; } }
+.doc-svc .step { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.doc-svc .step .n { width: 26px; height: 26px; border-radius: 50%; background: #7c3aed; color: #fff; font-size: 12.5px; font-weight: 800; display: grid; place-items: center; margin-bottom: 8px; }
+.doc-svc .step h4 { font-size: 13.5px; margin: 0 0 4px; color: var(--ink); }
+.doc-svc .step p { font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.55; }
+
+/* team credentials */
+.doc-svc .team { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+.doc-svc .team h3 { font-size: 16px; color: var(--ink); margin: 0 0 8px; }
+.doc-svc .team p { font-size: 13.5px; color: var(--muted); margin: 0 0 10px; line-height: 1.65; }
+.doc-svc .creds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+@media (max-width: 760px) { .doc-svc .creds { grid-template-columns: 1fr; } }
+.doc-svc .cred { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.doc-svc .cred .cn { font-weight: 800; font-size: 13.5px; color: var(--ink); }
+.doc-svc .cred p { font-size: 12px; color: var(--muted); margin: 3px 0 0; line-height: 1.5; }
+
+/* investment table */
+.doc-svc .tbl-wrap { border: 1px solid var(--line); border-radius: 12px; overflow: auto; background: var(--panel); margin-bottom: 8px; }
+.doc-svc table.svc { width: 100%; border-collapse: collapse; min-width: 560px; }
+.doc-svc table.svc thead th { background: var(--panel2); font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.doc-svc table.svc thead th.num, .doc-svc table.svc td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.doc-svc table.svc tbody td { padding: 11px 14px; border-bottom: 1px solid var(--line); font-size: 13.5px; color: var(--ink); vertical-align: top; }
+.doc-svc table.svc tbody tr:last-child td { border-bottom: none; }
+.doc-svc table.svc .sub { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.doc-svc .tot-row td { background: #ede9fe; font-weight: 800; color: #5b21b6; border-top: 2px solid #c4b5fd; }
+
+/* callouts */
+.doc-svc .box { border-radius: 12px; padding: 14px 16px; font-size: 13.5px; line-height: 1.6; margin-top: 14px; display: flex; gap: 10px; align-items: flex-start; }
+.doc-svc .box.info { background: #f5f3ff; border: 1px solid #ddd6fe; color: #4c1d95; }
+.doc-svc .box b { color: inherit; }
+.doc-svc .box a { color: #6d28d9; font-weight: 700; }
+
+/* CTA */
+.doc-svc .cta { background: var(--ink); color: #e6eefc; border-radius: 16px; padding: 24px 26px; margin: 26px 0 6px; }
+.doc-svc .cta h3 { color: #fff; font-size: 19px; margin: 0 0 8px; }
+.doc-svc .cta p { font-size: 14px; line-height: 1.65; margin: 0; color: #cdd9ee; }
+
+@media print {
+  @page { size: A4 portrait; margin: 14mm 12mm 16mm; }
+  .doc-svc * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .docbar { display: none !important; }
+  .doc-svc .idea, .doc-svc .pillar, .doc-svc .step, .doc-svc .cred, .doc-svc .flexnote, .doc-svc .intro, .doc-svc .team, .doc-svc .box, .doc-svc .cta { break-inside: avoid; }
+  .doc-svc table.svc thead { display: table-header-group; }
+}

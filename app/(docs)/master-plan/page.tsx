@@ -375,6 +375,7 @@ export default function MasterPlanPage() {
                   <tr><td><Link href="/robotics">The Robotic Home</Link></td><td>Vacuum fleet, robot lift and humanoid-readiness — the forward plan this architecture prepares for.</td></tr>
                   <tr><td><Link href="/wiring">Future-Proof Wiring Guide</Link></td><td>The cabling bible: Cat6A/fibre/AV/control standards underpinning layer L0.</td></tr>
                   <tr><td><Link href="/acmv-analysis">ACMV Analysis</Link> · <Link href="/pool-area">Pool Area Plan</Link> · <Link href="/curtain">Curtain Review</Link></td><td>Comfort systems: cooling capacity, the pool deck services, and the window-treatment audit.</td></tr>
+                  <tr><td><Link href="/ai-services">SKY&apos;s AI Team — Special Services</Link></td><td>The $5,000/month flexible retainer behind the AI layer — renovation support, knowledge base, vendor management, home-business &amp; marketing services.</td></tr>
                   <tr><td><Link href="/vendors">Vendors &amp; Contacts Directory</Link></td><td>Every project vendor and contact in one table — active workstreams plus the original-build vendor list.</td></tr>
                   <tr><td><Link href="/gallery">Site Photos</Link></td><td>156 on-site progress photos, month by month.</td></tr>
                 </tbody>

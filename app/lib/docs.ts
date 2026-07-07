@@ -157,6 +157,15 @@ export const groups: DocGroup[] = [
         icon: "🧠",
         accent: "ha",
       },
+      {
+        slug: "ai-services",
+        title: "SKY's AI Team — Special Services Retainer",
+        blurb:
+          "A flexible $5,000/month retainer for Shirley & David: renovation PM & coordination support, AI agents feeding a central knowledge base, vendor management while travelling, a local AI server (hardware-as-a-service), home-business support (Bluemoon Secrets Chamber — automation, Odoo ERP, consultancy) and marketing services. Delivered by TechNext Asia.",
+        pill: "Retainer",
+        icon: "🤝",
+        accent: "ha",
+      },
     ],
   },
   {
