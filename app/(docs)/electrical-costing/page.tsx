@@ -1,5 +1,4 @@
 import { Fragment } from "react";
-import Link from "next/link";
 import DocChrome from "@/app/components/DocChrome";
 import { asset } from "@/app/lib/basePath";
 import "./costing.css";
@@ -9,8 +8,8 @@ export const metadata = {
 };
 
 /* ------------------------------------------------------------------ *
- * Line items transcribed from the two contractor quotations (12 May
- *   2026 and 02 Jul 2026), with the contractor's identity withheld.
+ * Line items transcribed from the contractor quotation (02 Jul 2026),
+ *   with the contractor's identity withheld, plus the 4-sheet SLD.
  *   All figures in SGD; GST at 9%. Totals are computed from the lines
  *   so the page can never drift from its own arithmetic.
  * ------------------------------------------------------------------ */
@@ -26,7 +25,7 @@ const fmt = (n: number) =>
 const quotes: Quote[] = [
   {
     key: "works",
-    title: "Quotation A — Electrical installation works",
+    title: "Quotation — Electrical installation works",
     date: "02 Jul 2026",
     blurb:
       "The main installation package: all lighting and power points, isolators, the custom 150 A main switchboard and three sub-boards per the SLD, hacking/concealment and statutory submission.",
@@ -48,23 +47,6 @@ const quotes: Quote[] = [
       { desc: "Hacking & concealment of all wiring to suit new layout", note: "incl. cement back; excludes making good final finishes", qty: "1 lot", unit: 6000, total: 6000 },
       { desc: "Earth bonding for metal frame & equipotential bonding", qty: "1 lot", unit: 750, total: 750 },
       { desc: "SLD & as-built drawings — preparation and submission", note: "client, landlord & authorities", qty: "1 lot", unit: 1000, total: 1000 },
-    ],
-  },
-  {
-    key: "dismantle",
-    title: "Quotation B — Dismantling & temporary supply",
-    date: "12 May 2026",
-    blurb:
-      "Enabling works before the rewiring: strip out and safely store the existing fittings with the circuits traced and labelled for reuse, and keep every floor lit and powered during construction.",
-    lines: [
-      { desc: "Dismantle & store existing fittings — Basement", note: "lights, sockets, isolators, data & access points; terminate, label and trace circuits for reuse", qty: "1 lot", unit: 1500, total: 1500 },
-      { desc: "Dismantle & store existing fittings — Level 1", qty: "1 lot", unit: 1500, total: 1500 },
-      { desc: "Dismantle & store existing fittings — Level 2", qty: "1 lot", unit: 1500, total: 1500 },
-      { desc: "Dismantle & store existing fittings — Attic", qty: "1 lot", unit: 1500, total: 1500 },
-      { desc: "Temporary DB + construction lighting — Basement", qty: "1 lot", unit: 750, total: 750 },
-      { desc: "Temporary DB + construction lighting — Level 1", qty: "1 lot", unit: 750, total: 750 },
-      { desc: "Temporary DB + construction lighting — Level 2", qty: "1 lot", unit: 750, total: 750 },
-      { desc: "Temporary DB + construction lighting — Attic", qty: "1 lot", unit: 750, total: 750 },
     ],
   },
 ];
@@ -106,13 +88,13 @@ export default function ElectricalCostingPage() {
               Electrical Works — <span className="cost-accent">Preliminary Costing</span>
             </h1>
             <p className="sub">
-              The two contractor quotations for the electrical works at 15 Jalan Merlimau, transcribed
-              line by line with the contractor&apos;s identity withheld. Read alongside the{" "}
-              <Link href="/electrical" style={{ fontWeight: 700 }}>Electrical SLD &amp; Workmanship Review</Link>.
+              The contractor quotation for the electrical works at 15 Jalan Merlimau, transcribed
+              line by line with the contractor&apos;s identity withheld — together with the four-sheet
+              SLD shop drawing.
             </p>
             <div className="meta">
               <span>📍 Novena, Singapore</span>
-              <span>🏷️ Quotes dated 12 May &amp; 02 Jul 2026</span>
+              <span>🏷️ Quotation dated 02 Jul 2026</span>
               <span>💲 SGD · GST 9%</span>
               <span>🕵️ Contractor identity withheld</span>
             </div>
@@ -177,9 +159,9 @@ export default function ElectricalCostingPage() {
 
             {/* combined */}
             <div className="sec-head">
-              <h2>Combined costing</h2>
+              <h2>Costing summary</h2>
               <span className="ln" />
-              <span className="ct">both quotations</span>
+              <span className="ct">quoted works + planning envelope</span>
             </div>
             <div className="tbl-wrap">
               <table className="cost">
@@ -202,7 +184,7 @@ export default function ElectricalCostingPage() {
                     );
                   })}
                   <tr className="tot-row">
-                    <td>Combined quoted works</td>
+                    <td>Total quoted works</td>
                     <td className="num">{fmt(combinedExGst)}</td>
                     <td className="num">{fmt(combinedIncGst)}</td>
                   </tr>
@@ -239,10 +221,52 @@ export default function ElectricalCostingPage() {
               </span>
             </div>
 
+            {/* SLD sheets */}
+            <div className="sec-head">
+              <h2>SLD shop drawing — all four sheets</h2>
+              <span className="ln" />
+              <span className="ct">02 Jul 2026</span>
+            </div>
+            <p className="lead">
+              The latest shop-drawing Single Line Diagram, sheet by sheet. Click any sheet to open it
+              full-size; the original PDF is linked below.
+            </p>
+            <div className="sld-grid">
+              {[
+                { n: 1, cap: "Sheet 1 — MSB (150 A main switchboard)" },
+                { n: 2, cap: "Sheet 2 — DB-B (basement)" },
+                { n: 3, cap: "Sheet 3 — DB-2 (second storey)" },
+                { n: 4, cap: "Sheet 4 — DB-3 (attic)" },
+              ].map((sh) => (
+                <figure key={sh.n}>
+                  <a href={asset(`/electrical/sld/sld-${sh.n}.png`)} target="_blank" rel="noopener noreferrer">
+                    <img src={asset(`/electrical/sld/sld-${sh.n}.png`)} alt={sh.cap} loading="lazy" />
+                  </a>
+                  <figcaption>{sh.cap}</figcaption>
+                </figure>
+              ))}
+            </div>
+
+            {/* Next steps */}
+            <div className="sec-head">
+              <h2>Next steps</h2>
+              <span className="ln" />
+              <span className="ct">and known blockers</span>
+            </div>
+            <div className="gaps">
+              <div className="gap" style={{ borderLeftColor: "#059669" }}>
+                <h4>▶ New electrical plan</h4>
+                <p><b>The electrical team + SKY are to create a new electrical plan</b> — incorporating the missing sockets, LAN and audio cabling, the enlarged DBs and the remediation items from the review — before the works are re-quoted.</p>
+              </div>
+              <div className="gap">
+                <h4>🚧 Blocker — ceiling rework for cove lighting</h4>
+                <p>The ceilings in several cove-lighting areas will need to be <b>reworked</b> before the electrical plan can be finalised, including: <b>Level 1 living</b>, <b>Level 1 dining</b>, <b>B1 entertainment</b>, the <b>gym</b> and the <b>study</b>.</p>
+              </div>
+            </div>
+
             <div className="pdf-row">
-              <Link href="/electrical">⚡ Read the full SLD &amp; workmanship review →</Link>
               <a href={asset("/electrical/sld-shop-drawing-2026-07-02.pdf")} target="_blank" rel="noopener noreferrer">
-                📐 SLD shop drawing — MSB · DB-B · DB-2 · DB-3 (02 Jul 2026)
+                📐 SLD shop drawing PDF — MSB · DB-B · DB-2 · DB-3 (02 Jul 2026)
               </a>
             </div>
 

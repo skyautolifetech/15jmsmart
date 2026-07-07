@@ -46,7 +46,7 @@ export const groups: DocGroup[] = [
         slug: "electrical-costing",
         title: "Electrical Works — Preliminary Costing",
         blurb:
-          "Both contractor quotations transcribed line by line (identity withheld) — installation works $82,469.40 and dismantling/temporary supply $9,810.00, combined $92,279.40 inc-GST. Preliminary figures off the M&E drawings; the final amount could run ~50% higher.",
+          "The contractor quotation transcribed line by line (identity withheld) — installation works $82,469.40 inc-GST — with all four SLD shop-drawing sheets embedded, next steps (electrical team + SKY to create a new plan) and the cove-ceiling rework blockers. Preliminary; the final amount could run ~50% higher.",
         pill: "Costing",
         icon: "🧾",
         accent: "rev",

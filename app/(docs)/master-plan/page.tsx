@@ -56,7 +56,7 @@ const scenes = [
 const budget = [
   { item: "UniFi — network, CCTV, access, gates & sensors", link: "/unifi-bom", note: "smart-home proposal, inc-GST (rev)", val: "$84,822.71" },
   { item: "Lighting — Flexify Concept luminaires (hardware)", link: "/lighting-proposal", note: "123 downlights counted (may reach ~200) + cove, indicative retail", val: "~$24,952" },
-  { item: "Electrical works — preliminary quotes", link: "/electrical-costing", note: "combined inc-GST; planning envelope up to ~$138k", val: "$92,279.40" },
+  { item: "Electrical works — preliminary quotation", link: "/electrical-costing", note: "inc-GST; planning envelope up to ~$124k", val: "$82,469.40" },
   { item: "Home Assistant — programming & platform", link: "/home-automation", note: "one-time (excl. $5,000/mth AI concierge)", val: "$34,100.00" },
 ];
 

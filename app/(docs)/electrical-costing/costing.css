@@ -55,3 +55,12 @@
   .doc-costing table.cost tbody tr, .doc-costing .grp td, .doc-costing .sub-row td, .doc-costing .tot-row td, .doc-costing .grand-row td { break-inside: avoid; }
   .doc-costing .prelim, .doc-costing .gap, .doc-costing .box { break-inside: avoid; }
 }
+
+/* SLD sheet gallery */
+.doc-costing .sld-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 8px; }
+@media (max-width: 760px) { .doc-costing .sld-grid { grid-template-columns: 1fr; } }
+.doc-costing .sld-grid figure { margin: 0; }
+.doc-costing .sld-grid a { display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; line-height: 0; }
+.doc-costing .sld-grid img { width: 100%; height: auto; display: block; }
+.doc-costing .sld-grid figcaption { font-size: 12px; color: var(--muted); margin-top: 7px; text-align: center; }
+@media print { .doc-costing .sld-grid { grid-template-columns: 1fr 1fr; } .doc-costing .sld-grid figure { break-inside: avoid; } }
