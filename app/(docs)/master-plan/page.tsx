@@ -15,7 +15,7 @@ export const metadata = {
  * ------------------------------------------------------------------ */
 
 const layers = [
-  { n: "L0", h: "Structured wiring backbone", d: "Cat 6A to every AP, camera, tablet and workpoint; single-mode fibre riser; dedicated containment and a central rack. Copper is the most reliable radio — everything that can be wired, is wired.", tech: "Wired-first" },
+  { n: "L0", h: "Structured wiring backbone", d: "Cat 6A to every AP, camera, tablet and workpoint; dedicated containment and a central rack. Copper is the most reliable radio — everything that can be wired, is wired.", tech: "Wired-first" },
   { n: "L1", h: "Network, security & access", d: "UniFi end-to-end: Wi-Fi 7 across 12 APs, PoE switching, Protect cameras with AI detections, Access on 6 doors plus gate LPR, intercom and doorbell — one console, one identity system.", tech: "UniFi" },
   { n: "L2", h: "Compute core", d: "Home Assistant on a pre-configured Intel NUC in the rack — the single local-first brain that owns every automation, dashboard and integration. Nightly encrypted backups, UPS-aware, watchdog-supervised.", tech: "Home Assistant" },
   { n: "L3", h: "Device fabric", d: "zigbee2mqtt running a whole-house Zigbee mesh — PoE coordinator plus 6 repeaters, basement to attic — for sensors, buttons, valves and battery devices; Matter-ready for whatever arrives next.", tech: "zigbee2mqtt" },
@@ -57,8 +57,102 @@ const budget = [
   { item: "UniFi — network, CCTV, access, gates & sensors", link: "/unifi-bom", note: "smart-home proposal, inc-GST (rev)", val: "$84,822.71" },
   { item: "Lighting — Flexify Concept luminaires (hardware)", link: "/lighting-proposal", note: "123 downlights counted (may reach ~200) + cove, indicative retail", val: "~$24,952" },
   { item: "Electrical works — preliminary quotation", link: "/electrical-costing", note: "inc-GST; planning envelope up to ~$124k", val: "$82,469.40" },
-  { item: "Home Assistant — programming & platform", link: "/home-automation", note: "one-time (excl. $5,000/mth AI concierge)", val: "$34,100.00" },
+  { item: "Home Assistant — programming & platform", link: "/home-automation", note: "one-time; scope-dependent", val: "~$30k–50k" },
 ];
+
+function ArchFlowDiagram() {
+  const box = { fill: "#ffffff", stroke: "#dce6f2", rx: 12 } as const;
+  return (
+    <div className="diagram">
+      <svg viewBox="0 0 960 320" role="img" aria-label="System data-flow: devices feed Home Assistant, which drives dashboards, voice AI and automations">
+        {/* sources */}
+        <rect x="16" y="36" width="240" height="86" {...box} strokeWidth="1.5" />
+        <text x="136" y="66" textAnchor="middle" fontSize="14" fontWeight="800" fill="#0f1e33">Zigbee devices</text>
+        <text x="136" y="88" textAnchor="middle" fontSize="11.5" fill="#5a6b82">sensors · buttons · valves · remotes</text>
+        <text x="136" y="106" textAnchor="middle" fontSize="11" fontWeight="700" fill="#7c3aed">via zigbee2mqtt mesh</text>
+
+        <rect x="16" y="188" width="240" height="86" {...box} strokeWidth="1.5" />
+        <text x="136" y="218" textAnchor="middle" fontSize="14" fontWeight="800" fill="#0f1e33">UniFi platform</text>
+        <text x="136" y="240" textAnchor="middle" fontSize="11.5" fill="#5a6b82">cameras · door access · network</text>
+        <text x="136" y="258" textAnchor="middle" fontSize="11" fontWeight="700" fill="#0284c7">wired-first backbone</text>
+
+        {/* arrows in */}
+        <path d="M256 79 C 320 79, 330 128 388 146" fill="none" stroke="#b8860b" strokeWidth="2.5" markerEnd="url(#mp-arr)" />
+        <path d="M256 231 C 320 231, 330 184 388 166" fill="none" stroke="#b8860b" strokeWidth="2.5" markerEnd="url(#mp-arr)" />
+
+        {/* brain */}
+        <rect x="392" y="108" width="216" height="96" rx="14" fill="#0f1e33" />
+        <text x="500" y="146" textAnchor="middle" fontSize="15" fontWeight="800" fill="#ffffff">HOME ASSISTANT</text>
+        <text x="500" y="168" textAnchor="middle" fontSize="11.5" fill="#b9c6dd">Intel NUC · local-first brain</text>
+        <text x="500" y="186" textAnchor="middle" fontSize="11.5" fill="#7dd3fc">every automation lives here</text>
+
+        {/* arrows out */}
+        <path d="M608 128 C 660 110, 660 84 704 76" fill="none" stroke="#b8860b" strokeWidth="2.5" markerEnd="url(#mp-arr)" />
+        <path d="M608 156 L 704 156" fill="none" stroke="#b8860b" strokeWidth="2.5" markerEnd="url(#mp-arr)" />
+        <path d="M608 184 C 660 202, 660 228 704 236" fill="none" stroke="#b8860b" strokeWidth="2.5" markerEnd="url(#mp-arr)" />
+
+        {/* outputs */}
+        <rect x="708" y="40" width="236" height="66" {...box} strokeWidth="1.5" />
+        <text x="826" y="68" textAnchor="middle" fontSize="13" fontWeight="800" fill="#0f1e33">Dashboards &amp; wall tablets</text>
+        <text x="826" y="88" textAnchor="middle" fontSize="11" fill="#5a6b82">per-floor · per-room</text>
+        <rect x="708" y="124" width="236" height="66" {...box} strokeWidth="1.5" />
+        <text x="826" y="152" textAnchor="middle" fontSize="13" fontWeight="800" fill="#0f1e33">Voice + AI concierge</text>
+        <text x="826" y="172" textAnchor="middle" fontSize="11" fill="#5a6b82">natural language, every zone</text>
+        <rect x="708" y="208" width="236" height="66" {...box} strokeWidth="1.5" />
+        <text x="826" y="236" textAnchor="middle" fontSize="13" fontWeight="800" fill="#0f1e33">Scenes &amp; automations</text>
+        <text x="826" y="256" textAnchor="middle" fontSize="11" fill="#5a6b82">lighting · climate · security · robots</text>
+
+        <defs>
+          <marker id="mp-arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+            <path d="M0,0 L9,4.5 L0,9 z" fill="#b8860b" />
+          </marker>
+        </defs>
+      </svg>
+      <div className="diagram-cap">
+        <b>How the house thinks.</b> Every device — Zigbee via zigbee2mqtt, everything else via the
+        UniFi backbone — reports into one local Home Assistant brain, which drives the dashboards,
+        the voice/AI concierge and every scene and automation. No cloud in the control path.
+      </div>
+    </div>
+  );
+}
+
+function ArrivalFlowDiagram() {
+  const steps = [
+    ["🚗", "Car arrives", "at the main gate"],
+    ["📷", "LPR reads plate", "UniFi AI camera"],
+    ["🔓", "Gate opens", "UniFi Access verifies"],
+    ["🧠", "HA fires \u201cArrive\u201d", "Home Assistant scene"],
+    ["💡", "House is ready", "lights · AC · alarm off"],
+  ];
+  return (
+    <div className="diagram">
+      <svg viewBox="0 0 960 130" role="img" aria-label="Arrival automation flow from licence-plate read to welcome scene">
+        {steps.map(([em, t, d], i) => {
+          const x = 8 + i * 194;
+          return (
+            <g key={t}>
+              <rect x={x} y="22" width="162" height="86" rx="12" fill={i === 4 ? "#fffbeb" : "#ffffff"} stroke={i === 4 ? "#fde68a" : "#dce6f2"} strokeWidth="1.5" />
+              <text x={x + 81} y="52" textAnchor="middle" fontSize="18">{em}</text>
+              <text x={x + 81} y="74" textAnchor="middle" fontSize="12.5" fontWeight="800" fill="#0f1e33">{t}</text>
+              <text x={x + 81} y="92" textAnchor="middle" fontSize="10.5" fill="#5a6b82">{d}</text>
+              {i < 4 && <path d={`M${x + 166} 65 L${x + 188} 65`} stroke="#b8860b" strokeWidth="2.5" markerEnd="url(#mp-arr2)" />}
+            </g>
+          );
+        })}
+        <defs>
+          <marker id="mp-arr2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+            <path d="M0,0 L9,4.5 L0,9 z" fill="#b8860b" />
+          </marker>
+        </defs>
+      </svg>
+      <div className="diagram-cap">
+        <b>One signature flow, end to end.</b> The arrival experience is four systems co-operating in
+        under five seconds — the pattern every scene in the library follows.
+      </div>
+    </div>
+  );
+}
 
 export default function MasterPlanPage() {
   return (
@@ -73,7 +167,7 @@ export default function MasterPlanPage() {
             </h1>
             <p className="sub">
               The complete architecture for 15 Jalan Merlimau — one wired-first, local-first,
-              AI-native platform spanning eight system layers, 176+ device types and every floor
+              AI-native platform spanning eight system layers, an estimated ~300 smart devices and every floor
               from basement to attic. This page is the map; every detailed document on this site
               hangs off it.
             </p>
@@ -96,7 +190,9 @@ export default function MasterPlanPage() {
                 <b> one platform, engineered like building services</b>. The wiring is designed before
                 the gadgets. The brain is local. The standards are open. Every subsystem — security,
                 lighting, climate, water, doors, robots — plugs into the same nervous system and can be
-                replaced without ripping out the rest.
+                replaced without ripping out the rest. Above all it is <b>designed for
+                practicality</b> — dependable daily living across an estimated <b>~300 smart
+                devices</b>, not gadget novelty.
               </p>
               <p>
                 The result is a house that is <b>faster than the cloud, private by construction, and
@@ -104,7 +200,7 @@ export default function MasterPlanPage() {
                 intelligence is a layer you can evolve, never a dependency you can&apos;t escape.
               </p>
               <div className="principles">
-                <div className="prin"><div className="pi">🔌</div><div className="pt">Wired first</div><div className="pd">Copper and fibre for everything permanent; radio only where it earns its place.</div></div>
+                <div className="prin"><div className="pi">🔌</div><div className="pt">Wired first</div><div className="pd">Copper for everything permanent and critical; radio only where it earns its place.</div></div>
                 <div className="prin"><div className="pi">🏠</div><div className="pt">Local first</div><div className="pd">The house runs itself with the internet down. Cloud is a feature, not a crutch.</div></div>
                 <div className="prin"><div className="pi">🔓</div><div className="pt">Open standards</div><div className="pd">Home Assistant, Zigbee, MQTT, Matter — no brand can hold the home hostage.</div></div>
                 <div className="prin"><div className="pi">🤖</div><div className="pt">Robot & AI native</div><div className="pd">Navigation, charging, doors and lift designed in now — robots arrive in phases.</div></div>
@@ -135,14 +231,16 @@ export default function MasterPlanPage() {
               ))}
             </div>
 
+            <ArchFlowDiagram />
+
             {/* 03 scope areas */}
             <div className="sec-head">
-              <h2>03 · Scope areas — 176+ device types</h2>
+              <h2>03 · Scope areas — ~300 smart devices (estimated)</h2>
               <span className="ln" />
               <span className="ct">from the device planning list</span>
             </div>
             <p className="lead">
-              The full planning inventory spans eight scope areas. The complete card-by-card device
+              The full planning inventory spans eight scope areas — 176+ distinct device types, an estimated <b>~300 installed smart devices</b> in total. The complete card-by-card device
               list — protocols, placement and behaviour per device — is on the{" "}
               <Link href="/smart-home-plan" style={{ fontWeight: 700, color: "#92400e" }}>Smart Device Planning List</Link>.
             </p>
@@ -180,6 +278,7 @@ export default function MasterPlanPage() {
               Automation is choreography, not gadgets. A sample of the signature behaviours — the full
               library is specified in the <Link href="/home-automation" style={{ fontWeight: 700, color: "#92400e" }}>Home Assistant programming proposal</Link>.
             </p>
+            <ArrivalFlowDiagram />
             <div className="scenes">
               {scenes.map((s) => (
                 <div className="scene" key={s.sn}>
@@ -215,7 +314,7 @@ export default function MasterPlanPage() {
                     </tr>
                   ))}
                   <tr className="tot-row">
-                    <td>Recurring — AI concierge services</td>
+                    <td>AI concierge as a service — recurring</td>
                     <td className="num">$5,000/mth</td>
                   </tr>
                 </tbody>

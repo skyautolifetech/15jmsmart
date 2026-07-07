@@ -264,7 +264,39 @@ export default function ElectricalCostingPage() {
               </div>
             </div>
 
+            {/* Sample planning — marked-up SLD Rev B */}
+            <div className="sec-head">
+              <h2>Sample planning — marked-up SLD (Rev B)</h2>
+              <span className="ln" />
+              <span className="ct">evidence of the replanning</span>
+            </div>
+            <p className="lead">
+              The new electrical plan is already in motion. These four sheets are the Rev B SLD marked
+              up with the planned changes — RCD groups split (40 A DP RCCB ×3 per group), MCB types
+              corrected, additional MCB ways added per floor, and surge arrestors introduced at the
+              boards — exactly the direction the review's remediation list calls for. Click any sheet
+              to open it full-size.
+            </p>
+            <div className="sld-grid">
+              {[
+                { n: 1, cap: "Planning sheet 1 — MSB markups (RCCB splits, added ways, surge protection)" },
+                { n: 2, cap: "Planning sheet 2 — DB-B markups (RCCB splits ×3, surge arrestor, added MCBs)" },
+                { n: 3, cap: "Planning sheet 3 — DB-2 markups (RCCB splits ×3, surge arrestor, added MCBs)" },
+                { n: 4, cap: "Planning sheet 4 — DB-3 markups (RCCB splits ×3, lighting surge arrestor, added MCBs)" },
+              ].map((sh) => (
+                <figure key={`plan-${sh.n}`}>
+                  <a href={asset(`/electrical/sld-planning/plan-${sh.n}.png`)} target="_blank" rel="noopener noreferrer">
+                    <img src={asset(`/electrical/sld-planning/plan-${sh.n}.png`)} alt={sh.cap} loading="lazy" />
+                  </a>
+                  <figcaption>{sh.cap}</figcaption>
+                </figure>
+              ))}
+            </div>
+
             <div className="pdf-row">
+              <a href={asset("/electrical/sld-revb-planning.pdf")} target="_blank" rel="noopener noreferrer">
+                📝 Marked-up SLD Rev B — planning PDF
+              </a>
               <a href={asset("/electrical/sld-shop-drawing-2026-07-02.pdf")} target="_blank" rel="noopener noreferrer">
                 📐 SLD shop drawing PDF — MSB · DB-B · DB-2 · DB-3 (02 Jul 2026)
               </a>
