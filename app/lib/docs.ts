@@ -210,6 +210,20 @@ export const groups: DocGroup[] = [
       },
     ],
   },
+{
+    name: "Project Directory",
+    docs: [
+      {
+        slug: "vendors",
+        title: "Vendors & Contacts Directory",
+        blurb:
+          "Every vendor and contact on the project in one table — active workstream contacts (pool, doors, lift, AV, solar, appliances) with phone/WhatsApp links and status, plus the original-build vendor list kept for reference.",
+        pill: "Directory",
+        icon: "📇",
+        accent: "scope",
+      },
+    ],
+  },
 ];
 
 export const allDocs: Doc[] = groups.flatMap((g) => g.docs);
