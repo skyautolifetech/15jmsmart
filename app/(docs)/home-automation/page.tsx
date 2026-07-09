@@ -10,7 +10,7 @@ export const metadata = {
  * Owner-facing proposal: one Home Assistant brain programmed across
  *   every subsystem in the house. Costs as quoted: programming
  *   $30,000 (all-in-one), pre-configured Intel NUC $2,000, Zigbee
- *   repeater set 6 × $350, AI services subscription $5,000/month.
+ *   repeater set 6 × $350. AI concierge subscription under separate
  *   Totals are computed from the line items.
  * ------------------------------------------------------------------ */
 
@@ -24,7 +24,6 @@ const oneTime: Line[] = [
   { name: "Zigbee repeater set", note: "whole-house Zigbee mesh coverage across basement → attic", qty: 6, unit: 350 },
 ];
 const oneTimeTotal = oneTime.reduce((s, l) => s + l.qty * l.unit, 0);
-const AI_MONTHLY = 5000;
 
 const integrations = [
   { em: "🌐", h: "UniFi Network", p: "The 12-AP Wi-Fi 7 network becomes presence-aware — who is home, which room devices are in, and network health on the dashboard." },
@@ -86,7 +85,7 @@ export default function HomeAutomationPage() {
             <div className="meta">
               <span>📍 Novena, Singapore</span>
               <span>🧠 Platform: Home Assistant (local-first)</span>
-              <span>💲 SGD · one-time {fmt(oneTimeTotal)} + {fmt(AI_MONTHLY)}/mth AI</span>
+              <span>💲 SGD · one-time {fmt(oneTimeTotal)} + AI concierge subscription</span>
               <span>🤝 Prepared for Shirley & David</span>
             </div>
           </div>
@@ -156,7 +155,7 @@ export default function HomeAutomationPage() {
               <div className="layer ai">
                 <div className="lt">The AI Layer</div>
                 <div className="lb">
-                  <div className="lh">AI concierge services — subscription ({fmt(AI_MONTHLY)}/month)</div>
+                  <div className="lh">AI concierge services — subscription (see separate proposal)</div>
                   <div className="ld">Hosted AI models for natural-language voice/chat control, camera-event understanding and daily summaries, proactive automation suggestions, remote health monitoring and continuous tuning. Detailed in section 06.</div>
                 </div>
               </div>
@@ -234,7 +233,7 @@ export default function HomeAutomationPage() {
 
             {/* 06 AI subscription */}
             <div className="sec-head">
-              <h2>06 · AI concierge services — {fmt(AI_MONTHLY)}/month</h2>
+              <h2>06 · AI concierge services — subscription</h2>
               <span className="ln" />
               <span className="ct">subscription</span>
             </div>
@@ -293,12 +292,12 @@ export default function HomeAutomationPage() {
                   <tr>
                     <td>AI concierge services subscription<span className="sub">voice/chat AI, camera intelligence, monitoring, updates &amp; priority support (section 06)</span></td>
                     <td className="num">1</td>
-                    <td className="num">{fmt(AI_MONTHLY)}/mth</td>
-                    <td className="num">{fmt(AI_MONTHLY)}/mth</td>
+                    <td className="num">see separate proposal</td>
+                    <td className="num">—</td>
                   </tr>
                   <tr className="rec-row">
-                    <td colSpan={3}>Recurring total ({fmt(AI_MONTHLY * 12)}/year)</td>
-                    <td className="num">{fmt(AI_MONTHLY)}/mth</td>
+                    <td colSpan={3}>Recurring — AI concierge subscription</td>
+                    <td className="num">see separate proposal</td>
                   </tr>
                 </tbody>
               </table>

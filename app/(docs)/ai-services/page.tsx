@@ -8,15 +8,11 @@ export const metadata = {
 
 /* ------------------------------------------------------------------ *
  * Retainer proposal to Shirley & David: SKY's AI team on call for the
- * family at $5,000/month. Deliberately flexible scope, agreed month by
+ * family on a monthly retainer. Deliberately flexible scope, agreed month by
  * month — renovation support now, running the home for years after,
  * home-business and marketing support, all AI-enabled, delivered by
  * TechNext Asia.
  * ------------------------------------------------------------------ */
-
-const MONTHLY = 5000;
-const fmt = (n: number) =>
-  "$" + n.toLocaleString("en-SG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 const ideas = [
   {
@@ -80,7 +76,7 @@ export default function AiServicesPage() {
             </p>
             <div className="meta">
               <span>📍 15 Jalan Merlimau, Novena</span>
-              <span>💲 {fmt(MONTHLY)}/month · flexible scope</span>
+              <span>💲 Monthly retainer · flexible scope</span>
               <span>🏢 Delivered by TechNext Asia</span>
             </div>
           </div>
@@ -108,7 +104,7 @@ export default function AiServicesPage() {
               <p>
                 Dear Shirley and David, every proposal on this site covers a <b>system</b> — network,
                 lighting, electrical, automation. This one covers something none of them do:{" "}
-                <b>a team</b>. For {fmt(MONTHLY)} a month, SKY&apos;s AI team becomes the family&apos;s
+                <b>a team</b>. On a monthly retainer, SKY&apos;s AI team becomes the family&apos;s
                 standing capability — through the renovation, into daily life at the house, and into
                 the family&apos;s businesses.
               </p>
@@ -222,11 +218,11 @@ export default function AiServicesPage() {
                       SKY&apos;s AI Team — special services retainer
                       <span className="sub">flexible monthly scope · renovation & home support · home-business & marketing services · local AI server included as hardware-as-a-service</span>
                     </td>
-                    <td className="num">{fmt(MONTHLY)}/mth</td>
+                    <td className="num">to be discussed</td>
                   </tr>
                   <tr className="tot-row">
                     <td>Total</td>
-                    <td className="num">{fmt(MONTHLY)}/mth</td>
+                    <td className="num">monthly retainer — fee to be agreed</td>
                   </tr>
                 </tbody>
               </table>
@@ -234,7 +230,7 @@ export default function AiServicesPage() {
             <div className="box info">
               ℹ️&nbsp;
               <span>
-                This is the same {fmt(MONTHLY)}/month AI-services subscription referenced in the{" "}
+                This retainer is the AI-services subscription referenced in the{" "}
                 <Link href="/home-automation">Home Assistant proposal</Link> and the{" "}
                 <Link href="/master-plan">Master Plan</Link> budget — shown here in its full scope:
                 the home&apos;s AI concierge is one part of what the team delivers each month.
