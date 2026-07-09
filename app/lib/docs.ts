@@ -146,17 +146,8 @@ export const groups: DocGroup[] = [
     ],
   },
   {
-    name: "Home Automation (Home Assistant)",
+    name: "AI & Automation Services",
     docs: [
-      {
-        slug: "home-automation",
-        title: "Home Automation Programming — Home Assistant Proposal",
-        blurb:
-          "One brain for the whole house: every subsystem — UniFi security, lighting, curtains, ACMV, doors & gates, sensors, pool, energy — programmed into a private, local-first Home Assistant platform. All-in-one programming $30,000, pre-configured Intel NUC + Zigbee mesh, and an AI concierge subscription (see SKY's AI Team retainer).",
-        pill: "Proposal",
-        icon: "🧠",
-        accent: "ha",
-      },
       {
         slug: "ai-services",
         title: "SKY's AI Team — Special Services Retainer",

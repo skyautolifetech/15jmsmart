@@ -12,7 +12,6 @@ export default function TopBar() {
           <Link href="/">Hub</Link>
           <Link href="/master-plan">Master Plan</Link>
           <Link href="/unifi-bom">UniFi BOM</Link>
-          <Link href="/home-automation">Automation</Link>
           <Link href="/gate-entrance">Gate &amp; Parcel</Link>
           <Link href="/motorised-doors">Doors</Link>
           <Link href="/curtain">Curtains</Link>
