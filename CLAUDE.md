@@ -11,6 +11,10 @@ page list, and deployment.
 - **Always deploy.** Changes must end up live. GitHub Pages builds from `main`
   (see `.github/workflows/pages.yml`) — commit and push to `main` after completing any
   change. Verify with `NEXT_PUBLIC_BASE_PATH=/15jmsmart npm run build` before pushing.
+- **This is the MAIN planning site.** If working from a session scoped to
+  `skytechnext/15jmsmart` (which cannot push here), commit every change to that repo's
+  `skyautolifetech-main` branch and have the user sync:
+  `cd 15jmsmart-new && git pull origin skyautolifetech-main && git push https://github.com/skyautolifetech/15jmsmart.git skyautolifetech-main:main`
 
 ## Quick facts
 
